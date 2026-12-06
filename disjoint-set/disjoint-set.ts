@@ -22,7 +22,7 @@ export class DisjointSet {
     return root;
   }
 
-  union(a: string, b: string) {
+  union(a: string, b: string): boolean {
     const rootA = this.find(a);
     const rootB = this.find(b);
 
