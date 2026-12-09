@@ -1,4 +1,4 @@
-import { MinHeap } from "./min-heap";
+import { MinHeap } from "../min-heap/min-heap";
 
 type Edge = [string, string, number];
 
@@ -15,7 +15,7 @@ export function prim(
 
   const adjacencyList = buildAdjacencyList(nodes, edges);
 
-  const minHeap = new MinHeap();
+  const minHeap = new MinHeap<Edge>((a, b) => a[2] - b[2]);
   const mst: Edge[] = [];
   const visited = new Set<string>();
 
