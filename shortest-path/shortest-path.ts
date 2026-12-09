@@ -1,4 +1,4 @@
-import { MinHeap } from './min-heap';
+import { MinHeap } from "../min-heap/min-heap";
 
 type WeightedNeighbor = [node: string, weight: number];
 
@@ -26,7 +26,7 @@ export function shortestPath(
     [...nodes].map((node) => [node, Infinity])
   );
 
-  const priorityQueue = new MinHeap();
+  const priorityQueue = new MinHeap<WeightedNeighbor>((a, b) => a[1] - b[1]);
 
   distances[start] = 0;
   priorityQueue.push([start, 0]);
