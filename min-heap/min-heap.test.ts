@@ -20,9 +20,7 @@ describe("MinHeap", () => {
 
     it("uses the comparator to order objects", () => {
       type Task = { name: string; priority: number };
-      const heap = new MinHeap<Task>(
-        (a, b) => a.priority - b.priority,
-      );
+      const heap = new MinHeap<Task>((a, b) => a.priority - b.priority);
 
       heap.push({ name: "A", priority: 10 });
       heap.push({ name: "B", priority: 5 });
@@ -49,11 +47,9 @@ describe("MinHeap", () => {
       heap.push({ name: "higher-priority", priority: 2, createdAt: 1 });
       heap.push({ name: "older", priority: 1, createdAt: 10 });
 
-      expect([heap.pop(), heap.pop(), heap.pop()].map((task) => task?.name)).toEqual([
-        "older",
-        "newer",
-        "higher-priority",
-      ]);
+      expect(
+        [heap.pop(), heap.pop(), heap.pop()].map((task) => task?.name),
+      ).toEqual(["older", "newer", "higher-priority"]);
     });
 
     it("keeps the minimum value at the root after each insertion", () => {
@@ -89,9 +85,7 @@ describe("MinHeap", () => {
 
     it("handles values with equal priorities without losing elements", () => {
       type Item = { id: string; priority: number };
-      const heap = new MinHeap<Item>(
-        (a, b) => a.priority - b.priority,
-      );
+      const heap = new MinHeap<Item>((a, b) => a.priority - b.priority);
 
       heap.push({ id: "A", priority: 5 });
       heap.push({ id: "B", priority: 5 });
@@ -115,13 +109,13 @@ describe("MinHeap", () => {
 
       [0, -5, 3, -10, 2].forEach((value) => heap.push(value));
 
-      expect([heap.pop(), heap.pop(), heap.pop(), heap.pop(), heap.pop()]).toEqual([
-        -10,
-        -5,
-        0,
-        2,
-        3,
-      ]);
+      expect([
+        heap.pop(),
+        heap.pop(),
+        heap.pop(),
+        heap.pop(),
+        heap.pop(),
+      ]).toEqual([-10, -5, 0, 2, 3]);
     });
 
     it("handles duplicate primitive values", () => {
@@ -129,13 +123,13 @@ describe("MinHeap", () => {
 
       [4, 1, 4, 1, 2].forEach((value) => heap.push(value));
 
-      expect([heap.pop(), heap.pop(), heap.pop(), heap.pop(), heap.pop()]).toEqual([
-        1,
-        1,
-        2,
-        4,
-        4,
-      ]);
+      expect([
+        heap.pop(),
+        heap.pop(),
+        heap.pop(),
+        heap.pop(),
+        heap.pop(),
+      ]).toEqual([1, 1, 2, 4, 4]);
     });
   });
 
@@ -214,6 +208,24 @@ describe("MinHeap", () => {
       expect(heap.pop()).toBe(3);
       expect(heap.pop()).toBe(4);
       expect(heap.pop()).toBeUndefined();
+    });
+
+    it("orders [string, string, number] tuples by their numeric value", () => {
+      type Entry = [string, string, number];
+
+      const heap = new MinHeap<Entry>((a, b) => a[2] - b[2]);
+
+      heap.push(["task-a", "description A", 10]);
+      heap.push(["task-b", "description B", 3]);
+      heap.push(["task-c", "description C", 7]);
+      heap.push(["task-d", "description D", 1]);
+
+      expect([heap.pop(), heap.pop(), heap.pop(), heap.pop()]).toEqual([
+        ["task-d", "description D", 1],
+        ["task-b", "description B", 3],
+        ["task-c", "description C", 7],
+        ["task-a", "description A", 10],
+      ]);
     });
   });
 });
