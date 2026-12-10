@@ -1,0 +1,61 @@
+name: Deploy HTML files to GitHub Pages
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - '**/*.html'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    permissions:
+      pages: write
+      id-token: write
+
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Collect HTML files
+        shell: bash
+        run: |
+          mkdir -p _site
+
+          while IFS= read -r -d '' file; do
+            destination="_site/$file"
+            mkdir -p "$(dirname "$destination")"
+            cp "$file" "$destination"
+          done < <(
+            find . \
+              -type f \
+              -name '*.html' \
+              -not -path './.git/*' \
+              -not -path './node_modules/*' \
+              -not -path './_site/*' \
+              -print0
+          )
+
+          touch _site/.nojekyll
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
