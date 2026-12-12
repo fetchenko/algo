@@ -195,12 +195,7 @@ data-structures/
 │   ├── adjacency-matrix/
 │   └── edge-list/
 │
-├── disjoint-set/
-│   └── typescript/
-│       ├── disjoint-set.ts
-│       ├── disjoint-set.test.ts
-│       ├── disjoint-set-by-size.ts
-│       └── disjoint-set-by-size.test.ts
+└── disjoint-set/
 │
 ├── probabilistic/
 │   ├── bloom-filter/
