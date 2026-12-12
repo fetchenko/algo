@@ -1,4 +1,4 @@
-import { DisjointSet } from "../../../../../data-structures/disjoint-set/union-find/typescript/disjoint-set";
+import { DisjointSet } from "@data-structures/disjoint-set/union-find/typescript/disjoint-set";
 
 export function kruskal(
   nodes: string[],
