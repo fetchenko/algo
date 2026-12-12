@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { bellmanFord } from './bellman-ford';
+import { bellmanFord } from './index';
 
 describe('bellmanFord', () => {
   it('finds shortest paths when the graph contains negative edges', () => {

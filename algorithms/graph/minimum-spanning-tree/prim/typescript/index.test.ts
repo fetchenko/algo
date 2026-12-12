@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { prim } from './prim';
+import { prim } from './index';
 
 describe('prim', () => {
   it('finds a minimum spanning tree', () => {

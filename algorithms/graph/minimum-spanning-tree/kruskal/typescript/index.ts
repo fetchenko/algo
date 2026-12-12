@@ -1,4 +1,4 @@
-import { DisjointSet } from "../disjoint-set/disjoint-set";
+import { DisjointSet } from "@data-structures/disjoint-set/typescript/disjoint-set";
 
 export function kruskal(
   nodes: string[],

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { MinHeap } from "./min-heap";
+import { MinHeap } from "./index";
 
 describe("MinHeap", () => {
   describe("push and pop", () => {
