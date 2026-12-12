@@ -279,7 +279,7 @@ Example:
 algorithms/
 └── sorting/
     └── merge-sort/
-        ├── README.md
+        ├── merge-sort.md
         ├── typescript/
         │   ├── index.ts
         │   └── index.test.ts
@@ -300,7 +300,7 @@ Conventions:
 - Use kebab-case for directory names.
 - Use conventional file names for each language.
 - Keep tests close to the implementation they test.
-- Use the item's `README.md` for its explanation, examples, assumptions, and complexity analysis.
+- For algorithms, use a language-independent `<algorithm-name>.md` document (for example, `merge-sort.md`) for the explanation, correctness contract, and test requirements. See [Algorithm Documentation Guidelines](./algorithm-docs.md).
 - Keep visualization files separate from the algorithm implementation.
 - Do not make an implementation depend on its visualization.
 - Avoid adding shared abstractions until multiple items have a real need for them.
@@ -350,7 +350,7 @@ Examples:
 | Union-Find | `data-structures/disjoint-set/` | Graph connectivity |
 | Segment tree | `data-structures/trees/` | Range queries |
 
-When an item is relevant to another topic, mention that relationship in its README or link to its canonical directory. Do not copy the same implementation into multiple folders.
+When an item is relevant to another topic, mention that relationship in its documentation or link to its canonical directory. Do not copy the same implementation into multiple folders.
 
 ## 10. Checklist for adding a new item
 
@@ -360,7 +360,7 @@ When an item is relevant to another topic, mention that relationship in its READ
 - [ ] Use a clear kebab-case directory name.
 - [ ] Add the implementation in the appropriate language directory.
 - [ ] Add tests next to the implementation.
-- [ ] Add a README explaining the idea, assumptions, examples, and complexity where applicable.
+- [ ] Add the appropriate documentation file. For algorithms, follow [Algorithm Documentation Guidelines](./algorithm-docs.md).
 - [ ] Add a visualization only when it helps explain the item.
 - [ ] Keep one canonical implementation location; document related topics instead of duplicating files.
 - [ ] Add new categories only when needed by actual content.
