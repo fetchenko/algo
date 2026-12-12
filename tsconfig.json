@@ -7,7 +7,11 @@
     "noEmit": true,
     "skipLibCheck": true,
     "esModuleInterop": true,
-    "types": ["node"]
+    "types": ["node"],
+    "baseUrl": ".",
+    "paths": {
+      "@data-structures/*": ["data-structures/*"]
+    }
   },
   "include": ["**/*.ts"],
   "exclude": ["node_modules"]
