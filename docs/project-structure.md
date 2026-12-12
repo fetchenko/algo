@@ -196,7 +196,11 @@ data-structures/
 │   └── edge-list/
 │
 ├── disjoint-set/
-│   └── union-find/
+│   └── typescript/
+│       ├── disjoint-set.ts
+│       ├── disjoint-set.test.ts
+│       ├── disjoint-set-by-size.ts
+│       └── disjoint-set-by-size.test.ts
 │
 ├── probabilistic/
 │   ├── bloom-filter/
@@ -326,7 +330,7 @@ Examples:
 | Breadth-first search | `algorithms/graph/traversal/breadth-first-search/` |
 | Dijkstra | `algorithms/graph/shortest-path/dijkstra/` |
 | Knuth-Morris-Pratt | `algorithms/string/pattern-matching/knuth-morris-pratt/` |
-| Union-Find | `data-structures/disjoint-set/union-find/` |
+| Union-Find | `data-structures/disjoint-set/` |
 | Binary heap | `data-structures/heaps/binary-heap/` |
 | Segment tree | `data-structures/trees/segment-tree/` |
 | Sliding window | `patterns/sliding-window/` |
