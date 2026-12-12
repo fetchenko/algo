@@ -1,4 +1,4 @@
-import { MinHeap } from "../min-heap/min-heap";
+import { MinHeap } from "../../../../../data-structures/heaps/binary-heap/typescript/index";
 
 type WeightedNeighbor = [node: string, weight: number];
 

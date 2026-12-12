@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { shortestPath } from './shortest-path';
+import { shortestPath } from './index';
 
 describe('shortestPath', () => {
   it('finds the shortest distance from the start to every reachable node', () => {

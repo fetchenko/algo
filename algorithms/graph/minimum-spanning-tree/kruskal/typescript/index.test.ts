@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { kruskal } from "./kruskal";
+import { kruskal } from "./index";
 
 describe("kruskal", () => {
   it("finds a minimum spanning tree", () => {
