@@ -1,4 +1,4 @@
-import { MinHeap } from "../../../../../data-structures/heaps/binary-heap/typescript/index";
+import { MinHeap } from "@data-structures/heaps/binary-heap/typescript/index";
 
 type Edge = [string, string, number];
 
