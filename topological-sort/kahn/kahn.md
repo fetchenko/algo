@@ -20,10 +20,7 @@ A topological ordering exists if and only if the directed graph is acyclic (a DA
 ```ts
 type Edge = [string, string];
 
-function topologicalSort(
-  nodes: string[],
-  edges: Edge[],
-): string[] | null;
+function topologicalSort(nodes: string[], edges: Edge[]): string[] | null;
 ```
 
 ## Requirements
@@ -67,7 +64,7 @@ const edges: [string, string][] = [
 Possible output:
 
 ```ts
-["A", "B", "C", "D", "E"]
+["A", "B", "C", "D", "E"];
 ```
 
 Other valid outputs are possible. For example, `["B", "A", "D", "C", "E"]` also respects every edge.

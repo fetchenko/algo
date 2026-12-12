@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { topologicalSort } from "./topological-sort";
+import { topologicalSort } from "./kahn";
 
 type Edge = [string, string];
 
