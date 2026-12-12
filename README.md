@@ -11,5 +11,3 @@ This repository publishes HTML files to GitHub Pages.
 - The workflow can also be started manually with `workflow_dispatch`.
 
 Each HTML file is available at its corresponding repository path.
-
-To enable deployment, set **Settings → Pages → Build and deployment → Source** to **GitHub Actions**.
