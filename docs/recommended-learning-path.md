@@ -12,7 +12,7 @@ Use `[x]` only when the corresponding artifact exists, and link the checkbox to 
 
 ## 1. Foundations and problem-solving patterns
 
-| Topic | Topic | Solution | Visualization |
+| Topic | Solution | Visualization |
 |---|---|---|---|
 | Complexity analysis and Big O | [ ] | [ ] |
 | Arrays and strings | [ ] | [ ] |
@@ -36,7 +36,7 @@ Use `[x]` only when the corresponding artifact exists, and link the checkbox to 
 
 ## 2. Recursion, trees, and backtracking
 
-| Topic | Topic | Solution | Visualization |
+| Topic | Solution | Visualization |
 |---|---|---|---|
 | Recursion and call-stack reasoning | [ ] | [ ] |
 | Binary tree traversals: DFS and BFS | [ ] | [ ] |
@@ -55,7 +55,7 @@ Use `[x]` only when the corresponding artifact exists, and link the checkbox to 
 
 ## 3. Graph fundamentals and traversal
 
-| Topic | Topic | Solution | Visualization |
+| Topic | Solution | Visualization |
 |---|---|---|---|
 | Graph representations | [ ] | [ ] |
 | Graph DFS | [ ] | [ ] |
@@ -80,7 +80,7 @@ Use `[x]` only when the corresponding artifact exists, and link the checkbox to 
 
 ### Shortest paths
 
-| Topic | Topic | Solution | Visualization |
+| Topic | Solution | Visualization |
 |---|---|---|---|
 | Unweighted shortest paths with BFS | [ ] | [ ] |
 | Dijkstra's algorithm | [x] [solution](../algorithms/graph/shortest-path/dijkstra/typescript/index.ts) | [ ] |
@@ -95,14 +95,14 @@ Use `[x]` only when the corresponding artifact exists, and link the checkbox to 
 
 ### Minimum spanning trees
 
-| Topic | Topic | Solution | Visualization |
+| Topic | Solution | Visualization |
 |---|---|---|---|
 | Kruskal's algorithm | [x] [solution](../algorithms/graph/minimum-spanning-tree/kruskal/typescript/index.ts) | [ ] |
 | Prim's algorithm | [x] [solution](../algorithms/graph/minimum-spanning-tree/prim/typescript/index.ts) | [ ] |
 
 ### Further graph algorithms
 
-| Topic | Topic | Solution | Visualization |
+| Topic | Solution | Visualization |
 |---|---|---|---|
 | Eulerian paths and circuits — Hierholzer | [ ] | [ ] |
 | Maximum flow — Ford–Fulkerson / Edmonds–Karp | [ ] | [ ] |
@@ -111,7 +111,7 @@ Use `[x]` only when the corresponding artifact exists, and link the checkbox to 
 
 ## 5. Greedy algorithms
 
-| Topic | Topic | Solution | Visualization |
+| Topic | Solution | Visualization |
 |---|---|---|---|
 | Greedy-choice property and correctness proofs | [ ] | [ ] |
 | Interval scheduling | [ ] | [ ] |
@@ -122,7 +122,7 @@ Use `[x]` only when the corresponding artifact exists, and link the checkbox to 
 
 ## 6. Dynamic programming
 
-| Topic | Topic | Solution | Visualization |
+| Topic | Solution | Visualization |
 |---|---|---|---|
 | DP foundations: state, transition, base case | [ ] | [ ] |
 | Memoization and tabulation | [ ] | [ ] |
@@ -140,7 +140,7 @@ Use `[x]` only when the corresponding artifact exists, and link the checkbox to 
 
 ## 7. String algorithms
 
-| Topic | Topic | Solution | Visualization |
+| Topic | Solution | Visualization |
 |---|---|---|---|
 | Naive pattern matching | [ ] | [ ] |
 | KMP and prefix function | [ ] | [ ] |
@@ -152,7 +152,7 @@ Use `[x]` only when the corresponding artifact exists, and link the checkbox to 
 
 ## 8. Range queries and advanced data structures
 
-| Topic | Topic | Solution | Visualization |
+| Topic | Solution | Visualization |
 |---|---|---|---|
 | Fenwick tree | [ ] | [ ] |
 | Segment tree | [ ] | [ ] |
@@ -164,7 +164,7 @@ Use `[x]` only when the corresponding artifact exists, and link the checkbox to 
 
 ## 9. Math, bit manipulation, and specialized algorithms
 
-| Topic | Topic | Solution | Visualization |
+| Topic | Solution | Visualization |
 |---|---|---|---|
 | GCD and extended Euclidean algorithm | [ ] | [ ] |
 | Prime testing and Sieve of Eratosthenes | [ ] | [ ] |
