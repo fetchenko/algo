@@ -6,17 +6,17 @@ This is the recommended end-to-end sequence, starting from the foundations in th
 
 | Topic                         | Solution | Visualization |
 | ----------------------------- | -------- | ------------- |
-| Complexity analysis and Big O | [ ]      | [ ]           |
-| Arrays and strings            | [ ]      | [ ]           |
-| Hash maps and sets            | [ ]      | [ ]           |
+| Complexity analysis and Big O | [x]      | [ ]           |
+| Arrays and strings            | [x]      | [ ]           |
+| Hash maps and sets            | [x]      | [ ]           |
 | Two pointers                  | [ ]      | [ ]           |
 | Sliding window                | [ ]      | [ ]           |
 | Prefix sums and prefix counts | [ ]      | [ ]           |
 | Difference arrays             | [ ]      | [ ]           |
-| Stack and queue               | [ ]      | [ ]           |
+| Stack and queue               | [x]      | [ ]           |
 | Monotonic stack               | [ ]      | [ ]           |
 | Monotonic queue / deque       | [ ]      | [ ]           |
-| Binary search                 | [ ]      | [ ]           |
+| Binary search                 | [x]      | [ ]           |
 | Binary search on answer       | [ ]      | [ ]           |
 | Sorting fundamentals          | [ ]      | [ ]           |
 | Insertion sort                | [ ]      | [ ]           |
@@ -30,7 +30,7 @@ This is the recommended end-to-end sequence, starting from the foundations in th
 
 | Topic                                   | Solution | Visualization |
 | --------------------------------------- | -------- | ------------- |
-| Recursion and call-stack reasoning      | [ ]      | [ ]           |
+| Recursion and call-stack reasoning      | [x]      | [ ]           |
 | Binary tree traversals: DFS and BFS     | [ ]      | [ ]           |
 | Tree properties and subtree information | [ ]      | [ ]           |
 | Balanced binary tree                    | [ ]      | [ ]           |
