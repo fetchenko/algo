@@ -169,8 +169,7 @@ No visualization is linked yet.
 
 ## Related Algorithms
 
-- [Tree properties and subtree information](../tree-properties/tree-properties.md) — commonly uses postorder traversal to combine child results.
-- [Binary search tree validation](../binary-search-tree-validation/binary-search-tree-validation.md) — relates to inorder traversal and BST ordering constraints.
+Related tree algorithms can be linked here when their documentation is added to the repository.
 
 ## References
 
