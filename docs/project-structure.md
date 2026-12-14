@@ -32,7 +32,7 @@ A problem solution can use an algorithm or data structure, but it should remain 
 
 ## 2. Algorithms
 
-Choose the subcategory that best describes the algorithm's primary purpose.
+Choose the subcategory that best describes the algorithm's primary purpose. Keep tree-specific algorithms under `tree/`; keep algorithms that operate on general graphs under `graph/`.
 
 ```text
 algorithms/
@@ -75,6 +75,10 @@ algorithms/
 │   │   ├── kahn/
 │   │   └── dfs-based/
 │   └── cycle-detection/
+│
+├── tree/
+│   └── traversal/
+│       └── binary-tree-traversals/
 │
 ├── dynamic-programming/
 │   ├── fibonacci/
