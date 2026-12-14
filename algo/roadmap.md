@@ -300,7 +300,7 @@ For every implementation topic, the expected standard is: explain the problem an
 
 ### A28 — Graph DFS, BFS, and connected components
 - **Purpose:** Explore reachable vertices and identify components.
-- **Prerequisites:** A27–A28, A20–A21.
+- **Prerequisites:** A27, A20–A21.
 - **Learning objectives:** Implement iterative/recursive DFS and BFS; track visited state; compute components.
 - **Core concepts:** Adjacency traversal, visited set, frontier, O(V+E).
 - **Practical application:** Reachability, grid traversal, islands, multi-source BFS.
@@ -610,7 +610,7 @@ For every implementation topic, the expected standard is: explain the problem an
 
 ### A57 — Pattern recognition without premature matching
 - **Purpose:** Convert a problem statement into a justified approach.
-- **Prerequisites:** A01–A56, with core phases 1–7 required.
+- **Prerequisites:** A01–A46; advanced phases are not required.
 - **Learning objectives:** Identify constraints and candidate approaches; reject patterns whose preconditions fail; articulate a brute-force baseline and bottleneck.
 - **Core concepts:** Constraint-driven design, invariant, data-structure fit, counterexample.
 - **Practical application:** Analyze unfamiliar problems from mixed topic families.
