@@ -78,7 +78,8 @@ algorithms/
 │
 ├── tree/
 │   └── traversal/
-│       └── binary-tree-traversals/
+│       ├── depth-first-search/
+│       └── breadth-first-search/
 │
 ├── dynamic-programming/
 │   ├── fibonacci/
