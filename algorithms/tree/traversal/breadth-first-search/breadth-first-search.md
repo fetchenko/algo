@@ -89,7 +89,7 @@ Verify:
 
 ## Implementations
 
-- [TypeScript](./typescript/) — implementation placeholder and executable Vitest tests. The tests expect a named export `levelOrder` that accepts a nullable node with `value`, `left`, and `right` fields and returns the visited values.
+- [TypeScript](./typescript/) — implementation and executable Vitest tests. The tests expect a named export `levelOrder` that accepts a nullable node with `value`, `left`, and `right` fields and returns the visited values.
 
 ## Visualization
 
