@@ -90,7 +90,7 @@ const recursiveTraversals = [
 ] as const;
 
 describe("depth-first search: recursive traversals", () => {
-  it.each(recursiveTraversals)(
+  describe.each(recursiveTraversals)(
     "$name",
     ({ traverse, expected, leftSkewed, rightSkewed, onlyLeft, onlyRight }) => {
       it("returns an empty array for a null root", () => {
