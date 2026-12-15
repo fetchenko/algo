@@ -161,7 +161,7 @@ Tests should assert exact sequences for deterministic traversal orders, not mere
 
 ## Implementations
 
-No language implementations are linked yet.
+- [TypeScript](./typescript/) — implementation placeholder and test checklist.
 
 ## Visualization
 
