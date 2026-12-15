@@ -12,7 +12,7 @@ import {
   preorderIterative,
 } from "./index";
 
-function createDocumentedTree() {
+function createExampleTree() {
   return createTree({
     value: 1,
     left: {
@@ -70,7 +70,7 @@ describe("depth-first search: recursive traversals", () => {
       });
 
       it("returns the exact sequence for the documented tree", () => {
-        expect(traverse(createDocumentedTree())).toEqual(expected);
+        expect(traverse(createExampleTree())).toEqual(expected);
       });
 
       it("handles left-skewed and right-skewed trees", () => {
@@ -91,14 +91,14 @@ describe("depth-first search: recursive traversals", () => {
       });
 
       it("visits every node exactly once", () => {
-        const result = traverse(createDocumentedTree());
+        const result = traverse(createExampleTree());
 
         expect(result).toHaveLength(6);
         expect([...result].sort((a, b) => a - b)).toEqual([1, 2, 3, 4, 5, 6]);
       });
 
       it("does not mutate node values or child references", () => {
-        const tree = createDocumentedTree();
+        const tree = createExampleTree();
         const snapshot = captureTreeStructure(tree);
 
         traverse(tree);
@@ -119,7 +119,7 @@ describe("depth-first search: iterative preorder", () => {
   });
 
   it("returns the exact preorder sequence for the documented tree", () => {
-    expect(preorderIterative(createDocumentedTree())).toEqual([1, 2, 4, 5, 3, 6]);
+    expect(preorderIterative(createExampleTree())).toEqual([1, 2, 4, 5, 3, 6]);
   });
 
   it("handles left-skewed and right-skewed trees", () => {
@@ -138,7 +138,7 @@ describe("depth-first search: iterative preorder", () => {
 
   it("matches recursive preorder for representative and skewed trees", () => {
     const trees = [
-      createDocumentedTree(),
+      createExampleTree(),
       node(1, node(2, node(3))),
       node(1, null, node(2, null, node(3))),
     ];
@@ -153,14 +153,14 @@ describe("depth-first search: iterative preorder", () => {
   });
 
   it("visits every node exactly once", () => {
-    const result = preorderIterative(createDocumentedTree());
+    const result = preorderIterative(createExampleTree());
 
     expect(result).toHaveLength(6);
     expect([...result].sort((a, b) => a - b)).toEqual([1, 2, 3, 4, 5, 6]);
   });
 
   it("does not mutate node values or child references", () => {
-    const tree = createDocumentedTree();
+    const tree = createExampleTree();
     const snapshot = captureTreeStructure(tree);
 
     preorderIterative(tree);
