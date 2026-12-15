@@ -1,11 +1,26 @@
 import { describe, expect, it } from "vitest";
 import {
   captureTreeStructure,
-  createExampleTree,
+  createTree,
   createTreeNode as node,
   expectTreeStructureUnchanged,
 } from "../../../../../shared/test-utils/tree";
 import { levelOrder } from "./index";
+
+function createDocumentedTree() {
+  return createTree({
+    value: 1,
+    left: {
+      value: 2,
+      left: { value: 4 },
+      right: { value: 5 },
+    },
+    right: {
+      value: 3,
+      right: { value: 6 },
+    },
+  });
+}
 
 describe("breadth-first search: level-order traversal", () => {
   it("returns an empty array for a null root", () => {
@@ -17,7 +32,7 @@ describe("breadth-first search: level-order traversal", () => {
   });
 
   it("returns the exact level-order sequence for the documented tree", () => {
-    expect(levelOrder(createExampleTree())).toEqual([1, 2, 3, 4, 5, 6]);
+    expect(levelOrder(createDocumentedTree())).toEqual([1, 2, 3, 4, 5, 6]);
   });
 
   it("handles a left-skewed tree", () => {
@@ -58,14 +73,14 @@ describe("breadth-first search: level-order traversal", () => {
   });
 
   it("visits every node exactly once", () => {
-    const result = levelOrder(createExampleTree());
+    const result = levelOrder(createDocumentedTree());
 
     expect(result).toHaveLength(6);
     expect([...result].sort((a, b) => a - b)).toEqual([1, 2, 3, 4, 5, 6]);
   });
 
   it("does not mutate node values or child references", () => {
-    const tree = createExampleTree();
+    const tree = createDocumentedTree();
     const snapshot = captureTreeStructure(tree);
 
     levelOrder(tree);
