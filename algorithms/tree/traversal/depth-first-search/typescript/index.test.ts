@@ -1,63 +1,16 @@
 import { describe, expect, it } from "vitest";
 import {
+  captureTreeStructure,
+  createExampleTree,
+  createTreeNode as node,
+  expectTreeStructureUnchanged,
+} from "../../test-utils/tree";
+import {
   inorder,
   postorder,
   preorder,
   preorderIterative,
 } from "./index";
-
-interface TreeNode<T> {
-  value: T;
-  left: TreeNode<T> | null;
-  right: TreeNode<T> | null;
-}
-
-function node<T>(
-  value: T,
-  left: TreeNode<T> | null = null,
-  right: TreeNode<T> | null = null,
-): TreeNode<T> {
-  return { value, left, right };
-}
-
-function createExampleTree(): TreeNode<number> {
-  return node(
-    1,
-    node(2, node(4), node(5)),
-    node(3, null, node(6)),
-  );
-}
-
-function captureStructure<T>(root: TreeNode<T> | null): unknown {
-  if (root === null) return null;
-
-  return {
-    node: root,
-    value: root.value,
-    left: root.left,
-    right: root.right,
-    leftStructure: captureStructure(root.left),
-    rightStructure: captureStructure(root.right),
-  };
-}
-
-function expectStructureUnchanged<T>(
-  root: TreeNode<T> | null,
-  snapshot: any,
-): void {
-  if (snapshot === null) {
-    expect(root).toBeNull();
-    return;
-  }
-
-  expect(root).toBe(snapshot.node);
-  expect(root?.value).toBe(snapshot.value);
-  expect(root?.left).toBe(snapshot.left);
-  expect(root?.right).toBe(snapshot.right);
-
-  expectStructureUnchanged(root?.left ?? null, snapshot.leftStructure);
-  expectStructureUnchanged(root?.right ?? null, snapshot.rightStructure);
-}
 
 const recursiveTraversals = [
   {
@@ -123,8 +76,7 @@ describe("depth-first search: recursive traversals", () => {
       });
 
       it("visits every node exactly once", () => {
-        const tree = createExampleTree();
-        const result = traverse(tree);
+        const result = traverse(createExampleTree());
 
         expect(result).toHaveLength(6);
         expect([...result].sort((a, b) => a - b)).toEqual([1, 2, 3, 4, 5, 6]);
@@ -132,11 +84,11 @@ describe("depth-first search: recursive traversals", () => {
 
       it("does not mutate node values or child references", () => {
         const tree = createExampleTree();
-        const snapshot = captureStructure(tree);
+        const snapshot = captureTreeStructure(tree);
 
         traverse(tree);
 
-        expectStructureUnchanged(tree, snapshot);
+        expectTreeStructureUnchanged(tree, snapshot);
       });
     },
   );
@@ -194,10 +146,10 @@ describe("depth-first search: iterative preorder", () => {
 
   it("does not mutate node values or child references", () => {
     const tree = createExampleTree();
-    const snapshot = captureStructure(tree);
+    const snapshot = captureTreeStructure(tree);
 
     preorderIterative(tree);
 
-    expectStructureUnchanged(tree, snapshot);
+    expectTreeStructureUnchanged(tree, snapshot);
   });
 });
