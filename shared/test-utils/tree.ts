@@ -14,11 +14,19 @@ export function createTreeNode<T>(
   return { value, left, right };
 }
 
-export function createExampleTree(): TreeNode<number> {
+export interface TreeDefinition<T> {
+  value: T;
+  left?: TreeDefinition<T>;
+  right?: TreeDefinition<T>;
+}
+
+export function createTree<T>(
+  definition: TreeDefinition<T>,
+): TreeNode<T> {
   return createTreeNode(
-    1,
-    createTreeNode(2, createTreeNode(4), createTreeNode(5)),
-    createTreeNode(3, null, createTreeNode(6)),
+    definition.value,
+    definition.left ? createTree(definition.left) : undefined,
+    definition.right ? createTree(definition.right) : undefined,
   );
 }
 
