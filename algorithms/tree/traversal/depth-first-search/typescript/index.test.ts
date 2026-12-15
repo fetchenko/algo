@@ -4,7 +4,7 @@ import {
   createExampleTree,
   createTreeNode as node,
   expectTreeStructureUnchanged,
-} from "../../test-utils/tree";
+} from "../../../../shared/test-utils/tree";
 import {
   inorder,
   postorder,
