@@ -304,7 +304,9 @@ Conventions:
 - Use kebab-case for directory names.
 - Use conventional file names for each language.
 - Keep tests close to the implementation they test.
-- Put test helpers shared by related algorithms in a `test-utils/` directory at their nearest common topic level; keep algorithm-specific fixtures and assertions in the corresponding test file.
+- Keep test helpers local when they serve only one item or closely related algorithms.
+- Put test helpers reused across independent topics in `shared/test-utils/`; organize them by the domain they support (for example, `shared/test-utils/tree.ts`).
+- Keep algorithm-specific fixtures and assertions in the corresponding test file.
 - For algorithms, use a language-independent `<algorithm-name>.md` document (for example, `merge-sort.md`) for the explanation, correctness contract, and test requirements. See [Algorithm Documentation Guidelines](./algorithm-docs.md).
 - Keep visualization files separate from the algorithm implementation.
 - Do not make an implementation depend on its visualization.
