@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   captureTreeStructure,
-  createExampleTree,
+  createTree,
   createTreeNode as node,
   expectTreeStructureUnchanged,
 } from "../../../../../shared/test-utils/tree";
@@ -11,6 +11,21 @@ import {
   preorder,
   preorderIterative,
 } from "./index";
+
+function createDocumentedTree() {
+  return createTree({
+    value: 1,
+    left: {
+      value: 2,
+      left: { value: 4 },
+      right: { value: 5 },
+    },
+    right: {
+      value: 3,
+      right: { value: 6 },
+    },
+  });
+}
 
 const recursiveTraversals = [
   {
@@ -55,7 +70,7 @@ describe("depth-first search: recursive traversals", () => {
       });
 
       it("returns the exact sequence for the documented tree", () => {
-        expect(traverse(createExampleTree())).toEqual(expected);
+        expect(traverse(createDocumentedTree())).toEqual(expected);
       });
 
       it("handles left-skewed and right-skewed trees", () => {
@@ -76,14 +91,14 @@ describe("depth-first search: recursive traversals", () => {
       });
 
       it("visits every node exactly once", () => {
-        const result = traverse(createExampleTree());
+        const result = traverse(createDocumentedTree());
 
         expect(result).toHaveLength(6);
         expect([...result].sort((a, b) => a - b)).toEqual([1, 2, 3, 4, 5, 6]);
       });
 
       it("does not mutate node values or child references", () => {
-        const tree = createExampleTree();
+        const tree = createDocumentedTree();
         const snapshot = captureTreeStructure(tree);
 
         traverse(tree);
@@ -104,7 +119,7 @@ describe("depth-first search: iterative preorder", () => {
   });
 
   it("returns the exact preorder sequence for the documented tree", () => {
-    expect(preorderIterative(createExampleTree())).toEqual([1, 2, 4, 5, 3, 6]);
+    expect(preorderIterative(createDocumentedTree())).toEqual([1, 2, 4, 5, 3, 6]);
   });
 
   it("handles left-skewed and right-skewed trees", () => {
@@ -123,7 +138,7 @@ describe("depth-first search: iterative preorder", () => {
 
   it("matches recursive preorder for representative and skewed trees", () => {
     const trees = [
-      createExampleTree(),
+      createDocumentedTree(),
       node(1, node(2, node(3))),
       node(1, null, node(2, null, node(3))),
     ];
@@ -138,14 +153,14 @@ describe("depth-first search: iterative preorder", () => {
   });
 
   it("visits every node exactly once", () => {
-    const result = preorderIterative(createExampleTree());
+    const result = preorderIterative(createDocumentedTree());
 
     expect(result).toHaveLength(6);
     expect([...result].sort((a, b) => a - b)).toEqual([1, 2, 3, 4, 5, 6]);
   });
 
   it("does not mutate node values or child references", () => {
-    const tree = createExampleTree();
+    const tree = createDocumentedTree();
     const snapshot = captureTreeStructure(tree);
 
     preorderIterative(tree);
