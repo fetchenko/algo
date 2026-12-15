@@ -127,7 +127,7 @@ Verify all applicable recursive preorder cases, plus:
 
 ## Implementations
 
-- [TypeScript](./typescript/) — implementation placeholder and test checklist.
+- [TypeScript](./typescript/) — implementation placeholder and executable Vitest tests. The tests expect named exports `preorder`, `inorder`, `postorder`, and `preorderIterative`, each accepting a nullable node with `value`, `left`, and `right` fields and returning the visited values.
 
 ## Visualization
 
