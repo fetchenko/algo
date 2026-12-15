@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, describe as describeEach, expect, it } from "vitest";
 import {
   inorder,
   postorder,
