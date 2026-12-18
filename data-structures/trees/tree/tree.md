@@ -20,9 +20,9 @@ For example, consider this hierarchy:
 
 ```text
              A
-          /  |  \\
+          /  |  \
          B   C   D
-        / \\      |
+        / \      |
        E   F      G
 ```
 
