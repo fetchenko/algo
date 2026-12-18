@@ -5,12 +5,7 @@ import {
   createTreeNode as node,
   expectTreeStructureUnchanged,
 } from "@shared/test-utils/tree";
-import {
-  inorder,
-  postorder,
-  preorder,
-  preorderIterative,
-} from "./index";
+import { inorder, postorder, preorder, preorderIterative } from "./index";
 
 function createExampleTree() {
   return createTree({
@@ -75,7 +70,9 @@ describe("depth-first search: recursive traversals", () => {
 
       it("handles left-skewed and right-skewed trees", () => {
         expect(traverse(node(1, node(2, node(3))))).toEqual(leftSkewed);
-        expect(traverse(node(1, null, node(2, null, node(3))))).toEqual(rightSkewed);
+        expect(traverse(node(1, null, node(2, null, node(3))))).toEqual(
+          rightSkewed,
+        );
       });
 
       it("handles a node with only one child", () => {
@@ -124,7 +121,9 @@ describe("depth-first search: iterative preorder", () => {
 
   it("handles left-skewed and right-skewed trees", () => {
     expect(preorderIterative(node(1, node(2, node(3))))).toEqual([1, 2, 3]);
-    expect(preorderIterative(node(1, null, node(2, null, node(3))))).toEqual([1, 2, 3]);
+    expect(preorderIterative(node(1, null, node(2, null, node(3))))).toEqual([
+      1, 2, 3,
+    ]);
   });
 
   it("handles nodes with missing children", () => {
