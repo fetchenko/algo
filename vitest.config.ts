@@ -5,6 +5,7 @@ export default defineConfig({
   resolve: {
     alias: {
       "@data-structures": fileURLToPath(new URL("./data-structures", import.meta.url)),
+      "@shared": fileURLToPath(new URL("./shared", import.meta.url)),
     },
   },
   test: {

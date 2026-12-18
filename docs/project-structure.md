@@ -32,7 +32,7 @@ A problem solution can use an algorithm or data structure, but it should remain 
 
 ## 2. Algorithms
 
-Choose the subcategory that best describes the algorithm's primary purpose.
+Choose the subcategory that best describes the algorithm's primary purpose. Keep tree-specific algorithms under `tree/`; keep algorithms that operate on general graphs under `graph/`.
 
 ```text
 algorithms/
@@ -75,6 +75,11 @@ algorithms/
 │   │   ├── kahn/
 │   │   └── dfs-based/
 │   └── cycle-detection/
+│
+├── tree/
+│   └── traversal/
+│       ├── depth-first-search/
+│       └── breadth-first-search/
 │
 ├── dynamic-programming/
 │   ├── fibonacci/
@@ -299,6 +304,9 @@ Conventions:
 - Use kebab-case for directory names.
 - Use conventional file names for each language.
 - Keep tests close to the implementation they test.
+- Keep test helpers local when they serve only one item or closely related algorithms.
+- Put test helpers reused across independent topics in `shared/test-utils/`; organize them by the domain they support (for example, `shared/test-utils/tree.ts`).
+- Keep algorithm-specific fixtures and assertions in the corresponding test file.
 - For algorithms, use a language-independent `<algorithm-name>.md` document (for example, `merge-sort.md`) for the explanation, correctness contract, and test requirements. See [Algorithm Documentation Guidelines](./algorithm-docs.md).
 - Keep visualization files separate from the algorithm implementation.
 - Do not make an implementation depend on its visualization.
