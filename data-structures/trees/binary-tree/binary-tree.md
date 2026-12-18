@@ -16,9 +16,9 @@ For example:
 
 ~~~text
              A
-           /   \\
+           /   \
           B     C
-         / \\     \\
+         / \     \
         D   E     F
 ~~~
 
@@ -36,9 +36,9 @@ Consider an arithmetic expression:
 
 ~~~text
           *
-        /   \\
+        /   \
        +     5
-      / \\
+      / \
      2   3
 ~~~
 
