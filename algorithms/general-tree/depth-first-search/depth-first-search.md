@@ -112,6 +112,9 @@ function depthFirstSearch<T>(root: TreeNode<T> | null): T[] {
       visit(child);
     }
 
+    // Postorder: visit the node after all its children have been explored.
+    // To use postorder instead, move result.push(node.value) here.
+
     // Execution resumes here after all child calls return.
   }
 
