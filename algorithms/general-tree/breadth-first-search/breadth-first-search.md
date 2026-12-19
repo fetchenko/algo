@@ -96,7 +96,18 @@ Tests should verify:
 
 ## Implementations
 
-No implementation is included yet.
+The traversal operates on a general tree node with a value and an ordered collection of child nodes:
+
+```typescript
+interface TreeNode<T> {
+  value: T;
+  children: TreeNode<T>[];
+}
+```
+
+The `children` array defines the sibling order used by the traversal. An empty array represents a leaf node. The root is represented by `TreeNode<T> | null`, where `null` represents an empty tree.
+
+This section defines the input structure only; it does not include a BFS algorithm implementation.
 
 ## Related Algorithms
 
