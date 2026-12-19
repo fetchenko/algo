@@ -219,8 +219,8 @@ These structures should have their own documentation when their additional const
 
 ## Related Traversal Algorithms
 
-- [Breadth-First Search (BFS)](../../../algorithms/general-tree/bfs/bfs.md)
-- [Depth-First Search (DFS)](../../../algorithms/general-tree/dfs/dfs.md)
+- [Breadth-First Search (BFS)](../../../algorithms/general-tree/breadth-first-search/breadth-first-search.md)
+- [Depth-First Search (DFS)](../../../algorithms/general-tree/depth-first-search/depth-first-search.md)
 
 ## References
 
