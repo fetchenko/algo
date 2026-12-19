@@ -80,6 +80,102 @@ Preorder and postorder use the same depth-first exploration strategy and the sam
 
 Recursive and iterative DFS are **implementation strategies**, not different traversal orders. Either strategy can produce preorder or postorder when implemented with the correct processing sequence.
 
+## Recursive and Iterative Implementations
+
+Recursive and iterative DFS follow the same depth-first exploration order. The difference is **who manages the nodes that still need to be explored**:
+
+- Recursive DFS relies on the language runtime's call stack.
+- Iterative DFS manages that work explicitly with a stack data structure.
+
+Both approaches can implement preorder. The examples below use the same general-tree node shape:
+
+```typescript
+interface TreeNode<T> {
+  value: T;
+  children: TreeNode<T>[];
+}
+```
+
+### Recursive DFS: the call stack
+
+A recursive function calls itself for each child. Each call creates a new stack frame that remembers its current node and where execution should continue after the child call returns.
+
+```typescript
+function depthFirstSearch<T>(root: TreeNode<T> | null): T[] {
+  const result: T[] = [];
+
+  function visit(node: TreeNode<T>): void {
+    // Preorder: visit the node before exploring its children.
+    result.push(node.value);
+
+    for (const child of node.children) {
+      visit(child);
+    }
+
+    // Execution resumes here after all child calls return.
+  }
+
+  if (root !== null) {
+    visit(root);
+  }
+
+  return result;
+}
+```
+
+Consider the branch A → B → E. When `visit(A)` calls `visit(B)`, the call for A is paused. When B calls E, the call for B is paused too. After E finishes, execution returns to B. After B has finished all its children, execution returns to A, which can continue with its next child.
+
+The call stack therefore represents the current path through the tree. A parent call is not lost when a child is visited; it remains suspended until that child returns.
+
+The position of the visit operation determines the traversal order:
+
+- **Preorder:** add the node to the result before the loop over its children.
+- **Postorder:** add the node to the result after the loop over its children.
+
+For example, moving `result.push(node.value)` below the loop changes the recursive traversal from preorder to postorder. The exploration strategy remains depth-first; only the visit timing changes.
+
+### Iterative DFS: an explicit stack
+
+An iterative implementation replaces recursive calls with an array used as a last-in, first-out (LIFO) stack. The top of the stack is the next node to process.
+
+```typescript
+function depthFirstSearchIterative<T>(root: TreeNode<T> | null): T[] {
+  if (root === null) {
+    return [];
+  }
+
+  const result: T[] = [];
+  const stack: TreeNode<T>[] = [root];
+
+  while (stack.length > 0) {
+    const node = stack.pop()!;
+    result.push(node.value);
+
+    // Push children in reverse so the first child is processed first.
+    for (let i = node.children.length - 1; i >= 0; i--) {
+      stack.push(node.children[i]);
+    }
+  }
+
+  return result;
+}
+```
+
+A stack is LIFO: the last item pushed is the first item popped. If a node has children B, C, and D, pushing them in that order would cause D to be processed first. Pushing D, C, and then B makes B the next node popped, preserving the tree's first-to-last child order.
+
+The iterative loop performs the same preorder actions as the recursive version: remove the next node from the pending work, visit it, and schedule its children. The explicit stack holds the nodes that recursive calls would otherwise leave pending in their suspended stack frames.
+
+### Choosing between the approaches
+
+| Consideration | Recursive DFS | Iterative DFS |
+|---|---|---|
+| Work management | Runtime call stack | Explicit array stack |
+| Readability | Often simpler and closely matches the tree definition | More bookkeeping, but control is explicit |
+| Deep trees | Can exceed the runtime's call-stack limit | Avoids recursion-depth limits |
+| Auxiliary space | O(h), where h is tree height | O(n) worst case, where n is node count |
+
+Both approaches take O(n) time because each node is visited once and each child link is inspected once. These auxiliary-space bounds exclude the O(n) result array. Recursive DFS is often the clearest starting point; iterative DFS is useful when tree depth may exceed the safe call-stack depth or when explicit control over pending work is needed.
+
 ## Example
 
 Consider this general tree:
