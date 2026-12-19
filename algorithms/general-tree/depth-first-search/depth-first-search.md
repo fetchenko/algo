@@ -26,6 +26,60 @@ This behavior can be implemented recursively, because each child's subtree is it
 
 This document assumes children are ordered and are traversed from first to last.
 
+## Types of DFS Traversal
+
+DFS describes the strategy of exploring a branch before moving to the next sibling. The traversal type specifies **when a node is visited** relative to its children.
+
+For a general tree, the two standard traversal orders are preorder and postorder.
+
+### Preorder
+
+In preorder, visit a node **before** exploring its children.
+
+For each node:
+
+1. Visit the node.
+2. Traverse each child's subtree from first to last.
+
+Using the example tree below, preorder produces:
+
+`A, B, E, F, C, D, G`
+
+Preorder is useful when a parent should be processed before its descendants. Examples include copying a tree, serializing a hierarchy in parent-first order, and listing a directory before its contents.
+
+### Postorder
+
+In postorder, visit a node **after** exploring all of its children.
+
+For each node:
+
+1. Traverse each child's subtree from first to last.
+2. Visit the node.
+
+For the same tree, postorder produces:
+
+`E, F, B, C, G, D, A`
+
+Postorder is useful when a parent depends on results computed from its children. Examples include deleting a tree from the leaves upward, calculating subtree sizes, and evaluating expression trees.
+
+### Inorder
+
+Inorder is commonly defined for **binary trees**: traverse the left subtree, visit the node, then traverse the right subtree.
+
+A general tree can have any number of children, so there is no single standard inorder definition for it. A particular application can define a generalized inorder convention, but that convention must specify where the node is visited among its children. Do not assume binary-tree inorder semantics apply to every general tree.
+
+### The key distinction
+
+Preorder and postorder use the same depth-first exploration strategy and the same child order. They differ only in the point at which the current node is added to the result:
+
+| Traversal | Visit the node | Typical use |
+|---|---|---|
+| Preorder | Before its children | Parent-first processing |
+| Postorder | After all its children | Child-first processing |
+| Inorder | Between left and right subtrees in a binary tree | Binary-tree-specific ordering |
+
+Recursive and iterative DFS are **implementation strategies**, not different traversal orders. Either strategy can produce preorder or postorder when implemented with the correct processing sequence.
+
 ## Example
 
 Consider this general tree:
