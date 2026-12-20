@@ -1,7 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { createNode, type TreeNode } from "@data-structures/trees/general-tree/typescript";
+import { createNode } from "@data-structures/trees/general-tree/typescript";
 import { breadthFirstSearch } from "./index";
-
 
 describe("breadth-first search for a general tree", () => {
   it("returns an empty result for an empty tree", () => {
