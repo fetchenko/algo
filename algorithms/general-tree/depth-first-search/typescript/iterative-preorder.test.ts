@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { depthFirstSearchIterative } from "./index";
+import { dfsIterative } from "./index";
 
 interface TreeNode<T> {
   value: T;
@@ -15,13 +15,13 @@ function createNode<T>(
 
 describe("iterative preorder DFS for a general tree", () => {
   it("returns an empty result for an empty tree", () => {
-    expect(depthFirstSearchIterative(null)).toEqual([]);
+    expect(dfsIterative(null)).toEqual([]);
   });
 
   it("returns the root for a single-node tree", () => {
     const tree = createNode("A");
 
-    expect(depthFirstSearchIterative(tree)).toEqual(["A"]);
+    expect(dfsIterative(tree)).toEqual(["A"]);
   });
 
   it("visits a chain from the root to the deepest descendant", () => {
@@ -29,7 +29,7 @@ describe("iterative preorder DFS for a general tree", () => {
       createNode("B", [createNode("C", [createNode("D")])]),
     ]);
 
-    expect(depthFirstSearchIterative(tree)).toEqual(["A", "B", "C", "D"]);
+    expect(dfsIterative(tree)).toEqual(["A", "B", "C", "D"]);
   });
 
   it("visits nodes in depth-first preorder", () => {
@@ -38,7 +38,7 @@ describe("iterative preorder DFS for a general tree", () => {
       createNode("C"),
     ]);
 
-    expect(depthFirstSearchIterative(tree)).toEqual(["A", "B", "D", "C"]);
+    expect(dfsIterative(tree)).toEqual(["A", "B", "D", "C"]);
   });
 
   it("preserves child order when using a LIFO stack", () => {
@@ -48,7 +48,7 @@ describe("iterative preorder DFS for a general tree", () => {
       createNode("D", [createNode("G")]),
     ]);
 
-    expect(depthFirstSearchIterative(tree)).toEqual([
+    expect(dfsIterative(tree)).toEqual([
       "A",
       "B",
       "E",
@@ -65,7 +65,7 @@ describe("iterative preorder DFS for a general tree", () => {
     );
     const tree = createNode("root", children);
 
-    expect(depthFirstSearchIterative(tree)).toEqual([
+    expect(dfsIterative(tree)).toEqual([
       "root",
       ...Array.from({ length: 100 }, (_, index) => index),
     ]);
@@ -77,7 +77,7 @@ describe("iterative preorder DFS for a general tree", () => {
       createNode("duplicate"),
     ]);
 
-    expect(depthFirstSearchIterative(tree)).toEqual([
+    expect(dfsIterative(tree)).toEqual([
       "root",
       "duplicate",
       "duplicate",
@@ -91,7 +91,7 @@ describe("iterative preorder DFS for a general tree", () => {
     ]);
     const originalTree = structuredClone(tree);
 
-    depthFirstSearchIterative(tree);
+    dfsIterative(tree);
 
     expect(tree).toEqual(originalTree);
   });
