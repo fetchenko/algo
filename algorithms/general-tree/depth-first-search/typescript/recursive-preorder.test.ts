@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { dfs } from "./index";
+import { dfsPreorder } from "./index";
 
 interface TreeNode<T> {
   value: T;
@@ -15,13 +15,13 @@ function createNode<T>(
 
 describe("recursive preorder DFS for a general tree", () => {
   it("returns an empty result for an empty tree", () => {
-    expect(dfs(null)).toEqual([]);
+    expect(dfsPreorder(null)).toEqual([]);
   });
 
   it("returns the root for a single-node tree", () => {
     const tree = createNode("A");
 
-    expect(dfs(tree)).toEqual(["A"]);
+    expect(dfsPreorder(tree)).toEqual(["A"]);
   });
 
   it("visits a chain from the root to the deepest descendant", () => {
@@ -29,7 +29,7 @@ describe("recursive preorder DFS for a general tree", () => {
       createNode("B", [createNode("C", [createNode("D")])]),
     ]);
 
-    expect(dfs(tree)).toEqual(["A", "B", "C", "D"]);
+    expect(dfsPreorder(tree)).toEqual(["A", "B", "C", "D"]);
   });
 
   it("visits each node before its descendants", () => {
@@ -38,7 +38,7 @@ describe("recursive preorder DFS for a general tree", () => {
       createNode("C"),
     ]);
 
-    expect(dfs(tree)).toEqual(["A", "B", "D", "C"]);
+    expect(dfsPreorder(tree)).toEqual(["A", "B", "D", "C"]);
   });
 
   it("finishes each child subtree before moving to the next sibling", () => {
@@ -50,7 +50,7 @@ describe("recursive preorder DFS for a general tree", () => {
       createNode("C", [createNode("F")]),
     ]);
 
-    expect(dfs(tree)).toEqual([
+    expect(dfsPreorder(tree)).toEqual([
       "A",
       "B",
       "D",
@@ -68,7 +68,7 @@ describe("recursive preorder DFS for a general tree", () => {
       createNode("second"),
     ]);
 
-    expect(dfs(tree)).toEqual([
+    expect(dfsPreorder(tree)).toEqual([
       "root",
       "third",
       "first",
@@ -82,7 +82,7 @@ describe("recursive preorder DFS for a general tree", () => {
       createNode("duplicate"),
     ]);
 
-    expect(dfs(tree)).toEqual([
+    expect(dfsPreorder(tree)).toEqual([
       "root",
       "duplicate",
       "duplicate",
@@ -96,7 +96,7 @@ describe("recursive preorder DFS for a general tree", () => {
     ]);
     const originalTree = structuredClone(tree);
 
-    dfs(tree);
+    dfsPreorder(tree);
 
     expect(tree).toEqual(originalTree);
   });
