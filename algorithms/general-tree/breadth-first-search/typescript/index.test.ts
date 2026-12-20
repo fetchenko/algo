@@ -1,10 +1,6 @@
 import { describe, expect, it } from "vitest";
+import type { TreeNode } from "../../../../../data-structures/trees/tree/typescript";
 import { breadthFirstSearch } from "./index";
-
-interface TreeNode<T> {
-  value: T;
-  children: TreeNode<T>[];
-}
 
 function createNode<T>(
   value: T,
