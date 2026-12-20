@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import type { TreeNode } from "../../../../data-structures/trees/tree/typescript";
+import type { TreeNode } from "@data-structures/trees/tree/typescript";
 import { dfsPostorder } from "./index";
 
 function createNode<T>(
