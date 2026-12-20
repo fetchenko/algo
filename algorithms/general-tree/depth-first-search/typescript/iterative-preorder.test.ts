@@ -1,13 +1,7 @@
 import { describe, expect, it } from "vitest";
-import type { TreeNode } from "@data-structures/trees/tree/typescript";
+import { createNode, type TreeNode } from "@data-structures/trees/general-tree/typescript";
 import { dfsIterative } from "./index";
 
-function createNode<T>(
-  value: T,
-  children: TreeNode<T>[] = [],
-): TreeNode<T> {
-  return { value, children };
-}
 
 describe("iterative preorder DFS for a general tree", () => {
   it("returns an empty result for an empty tree", () => {
