@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { depthFirstSearchPostorder } from "./index";
+import { dfsPostorder } from "./index";
 
 interface TreeNode<T> {
   value: T;
@@ -15,13 +15,13 @@ function createNode<T>(
 
 describe("recursive postorder DFS for a general tree", () => {
   it("returns an empty result for an empty tree", () => {
-    expect(depthFirstSearchPostorder(null)).toEqual([]);
+    expect(dfsPostorder(null)).toEqual([]);
   });
 
   it("returns the root for a single-node tree", () => {
     const tree = createNode("A");
 
-    expect(depthFirstSearchPostorder(tree)).toEqual(["A"]);
+    expect(dfsPostorder(tree)).toEqual(["A"]);
   });
 
   it("visits a chain from the deepest descendant to the root", () => {
@@ -29,7 +29,7 @@ describe("recursive postorder DFS for a general tree", () => {
       createNode("B", [createNode("C", [createNode("D")])]),
     ]);
 
-    expect(depthFirstSearchPostorder(tree)).toEqual(["D", "C", "B", "A"]);
+    expect(dfsPostorder(tree)).toEqual(["D", "C", "B", "A"]);
   });
 
   it("visits each node after all its children", () => {
@@ -38,7 +38,7 @@ describe("recursive postorder DFS for a general tree", () => {
       createNode("C"),
     ]);
 
-    expect(depthFirstSearchPostorder(tree)).toEqual(["D", "B", "C", "A"]);
+    expect(dfsPostorder(tree)).toEqual(["D", "B", "C", "A"]);
   });
 
   it("finishes each child subtree before visiting its parent", () => {
@@ -50,7 +50,7 @@ describe("recursive postorder DFS for a general tree", () => {
       createNode("C", [createNode("F")]),
     ]);
 
-    expect(depthFirstSearchPostorder(tree)).toEqual([
+    expect(dfsPostorder(tree)).toEqual([
       "G",
       "D",
       "E",
@@ -67,7 +67,7 @@ describe("recursive postorder DFS for a general tree", () => {
       createNode("second", [createNode("second-child")]),
     ]);
 
-    expect(depthFirstSearchPostorder(tree)).toEqual([
+    expect(dfsPostorder(tree)).toEqual([
       "first-child",
       "first",
       "second-child",
@@ -82,7 +82,7 @@ describe("recursive postorder DFS for a general tree", () => {
       createNode("duplicate"),
     ]);
 
-    expect(depthFirstSearchPostorder(tree)).toEqual([
+    expect(dfsPostorder(tree)).toEqual([
       "duplicate",
       "duplicate",
       "root",
@@ -96,7 +96,7 @@ describe("recursive postorder DFS for a general tree", () => {
     ]);
     const originalTree = structuredClone(tree);
 
-    depthFirstSearchPostorder(tree);
+    dfsPostorder(tree);
 
     expect(tree).toEqual(originalTree);
   });
