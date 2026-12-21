@@ -215,12 +215,13 @@ function dfsPostorderIterative<T>(root: TreeNode<T> | null): T[] {
 
   const result: T[] = [];
   const stack: TreeNode<T>[] = [root];
+  const reversed: TreeNode<T>[] = [];
 
-  // First pass: collect nodes in an order that is the reverse
-  // of postorder. Do not visit them yet.
+  // First pass: collect nodes in reverse postorder.
+  // Do not add their values to the final result yet.
   while (stack.length > 0) {
     const node = stack.pop()!;
-    result.push(node.value);
+    reversed.push(node);
 
     // Push children in their normal order.
     // LIFO processing handles the last child first.
@@ -229,8 +230,10 @@ function dfsPostorderIterative<T>(root: TreeNode<T> | null): T[] {
     }
   }
 
-  // Second pass: reverse the collected order to get postorder.
-  result.reverse();
+  // Second pass: pop the temporary stack to visit nodes in postorder.
+  while (reversed.length > 0) {
+    result.push(reversed.pop()!.value);
+  }
 
   return result;
 }
