@@ -87,7 +87,7 @@ Recursive and iterative DFS follow the same depth-first exploration order. The d
 - Recursive DFS relies on the language runtime's call stack.
 - Iterative DFS manages that work explicitly with a stack data structure.
 
-Both approaches can implement preorder. The examples below use the same general-tree node shape:
+Both approaches can implement preorder and postorder. The examples below use the same general-tree node shape:
 
 ```typescript
 interface TreeNode<T> {
@@ -137,7 +137,7 @@ The position of the visit operation determines the traversal order:
 
 For example, moving `result.push(node.value)` below the loop changes the recursive traversal from preorder to postorder. The exploration strategy remains depth-first; only the visit timing changes.
 
-### Iterative DFS: an explicit stack
+### Iterative preorder DFS: an explicit stack
 
 An iterative implementation replaces recursive calls with an array used as a last-in, first-out (LIFO) stack. The top of the stack is the next node to process.
 
@@ -167,36 +167,6 @@ function depthFirstSearchIterative<T>(root: TreeNode<T> | null): T[] {
 A stack is LIFO: the last item pushed is the first item popped. If a node has children B, C, and D, pushing them in that order would cause D to be processed first. Pushing D, C, and then B makes B the next node popped, preserving the tree's first-to-last child order.
 
 The iterative loop performs the same preorder actions as the recursive version: remove the next node from the pending work, visit it, and schedule its children. The explicit stack holds the nodes that recursive calls would otherwise leave pending in their suspended stack frames.
-
-### Iterative preorder: visit when a node is popped
-
-Preorder visits a node **before** its children. With one LIFO stack, this is done by visiting a node as soon as it is popped, then pushing its children in reverse order.
-
-```typescript
-function dfsPreorderIterative<T>(root: TreeNode<T> | null): T[] {
-  if (root === null) {
-    return [];
-  }
-
-  const result: T[] = [];
-  const stack: TreeNode<T>[] = [root];
-
-  while (stack.length > 0) {
-    const node = stack.pop()!;
-    result.push(node.value);
-
-    // Reverse the push order because the stack is LIFO.
-    // This makes the first child the next one popped.
-    for (let i = node.children.length - 1; i >= 0; i--) {
-      stack.push(node.children[i]);
-    }
-  }
-
-  return result;
-}
-```
-
-For a node with children B, C, and D, the stack receives D, then C, then B. B is on top, so its subtree is explored first. The node is already in the result before any of its children are processed, which gives preorder.
 
 ### Iterative postorder: visit after all children
 
