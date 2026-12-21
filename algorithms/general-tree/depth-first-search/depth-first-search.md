@@ -168,6 +168,91 @@ A stack is LIFO: the last item pushed is the first item popped. If a node has ch
 
 The iterative loop performs the same preorder actions as the recursive version: remove the next node from the pending work, visit it, and schedule its children. The explicit stack holds the nodes that recursive calls would otherwise leave pending in their suspended stack frames.
 
+### Iterative preorder: visit when a node is popped
+
+Preorder visits a node **before** its children. With one LIFO stack, this is done by visiting a node as soon as it is popped, then pushing its children in reverse order.
+
+```typescript
+function dfsPreorderIterative<T>(root: TreeNode<T> | null): T[] {
+  if (root === null) {
+    return [];
+  }
+
+  const result: T[] = [];
+  const stack: TreeNode<T>[] = [root];
+
+  while (stack.length > 0) {
+    const node = stack.pop()!;
+    result.push(node.value);
+
+    // Reverse the push order because the stack is LIFO.
+    // This makes the first child the next one popped.
+    for (let i = node.children.length - 1; i >= 0; i--) {
+      stack.push(node.children[i]);
+    }
+  }
+
+  return result;
+}
+```
+
+For a node with children B, C, and D, the stack receives D, then C, then B. B is on top, so its subtree is explored first. The node is already in the result before any of its children are processed, which gives preorder.
+
+### Iterative postorder: visit after all children
+
+Postorder has a different requirement: a node must be added to the result **after all of its child subtrees**. If we visit a node immediately when it is popped from a single stack, we get preorder, not postorder.
+
+A straightforward iterative solution uses two stacks:
+
+- The **processing stack** decides which node to handle next.
+- The **reversed-order stack** stores nodes temporarily. Popping this second stack produces the required postorder.
+
+```typescript
+function dfsPostorderIterative<T>(root: TreeNode<T> | null): T[] {
+  if (root === null) {
+    return [];
+  }
+
+  const result: T[] = [];
+  const stack: TreeNode<T>[] = [root];
+
+  // First pass: collect nodes in an order that is the reverse
+  // of postorder. Do not visit them yet.
+  while (stack.length > 0) {
+    const node = stack.pop()!;
+    result.push(node.value);
+
+    // Push children in their normal order.
+    // LIFO processing handles the last child first.
+    for (const child of node.children) {
+      stack.push(child);
+    }
+  }
+
+  // Second pass: reverse the collected order to get postorder.
+  result.reverse();
+
+  return result;
+}
+```
+
+For the example tree, the processing stack produces this temporary order:
+
+`A, D, C, B, F, E`
+
+This is not the traversal result. It is deliberately collected in reverse postorder: the last sibling subtree is processed first, and each parent is recorded before its descendants. Reversing that sequence gives:
+
+`E, F, B, C, D, A`
+
+Now every child appears before its parent, and sibling subtrees return to their original first-to-last order. That is postorder.
+
+The important distinction is when a node is actually considered part of the final traversal:
+
+- **Preorder:** append the node when it is popped from the processing stack.
+- **Postorder:** first collect nodes in reverse postorder, then reverse that collection. The initial pop is only a bookkeeping step; it does not represent the final visit order.
+
+This two-stack/reversal technique takes O(n) time and O(n) auxiliary space. A one-stack postorder implementation is also possible, but it needs additional state to know whether a node's children have already been processed. The two-stack approach is often easier to understand and verify.
+
 ### Choosing between the approaches
 
 | Consideration | Recursive DFS | Iterative DFS |
