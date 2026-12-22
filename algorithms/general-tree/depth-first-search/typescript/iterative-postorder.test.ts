@@ -1,7 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { createNode } from "@data-structures/trees/general-tree/typescript";
-import { dfsPostorderIterative } from "./index";
-/*
+import { dfsPostorderIterative } from "./iterative-postorder";
 describe("iterative postorder DFS for a general tree", () => {
   it("returns an empty result for an empty tree", () => {
     expect(dfsPostorderIterative(null)).toEqual([]);
@@ -115,4 +114,3 @@ describe("iterative postorder DFS for a general tree", () => {
     );
   });
 });
-*/
