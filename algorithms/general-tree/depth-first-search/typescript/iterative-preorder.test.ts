@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { createNode } from "@data-structures/trees/general-tree/typescript";
-import { dfsIterative } from "./index";
+import { dfsIterative } from "./iterative-preorder";
 
 describe("iterative preorder DFS for a general tree", () => {
   it("returns an empty result for an empty tree", () => {
@@ -37,22 +37,14 @@ describe("iterative preorder DFS for a general tree", () => {
       createNode("D", [createNode("G")]),
     ]);
 
-    expect(dfsIterative(tree)).toEqual([
-      "A",
-      "B",
-      "E",
-      "F",
-      "C",
-      "D",
-      "G",
-    ]);
+    expect(dfsIterative(tree)).toEqual(["A", "B", "E", "F", "C", "D", "G"]);
   });
 
   it("handles a wide tree with many children", () => {
     const children = Array.from({ length: 100 }, (_, index) =>
       createNode(index),
     );
-    const tree = createNode("root", children);
+    const tree = createNode<string | number>("root", children);
 
     expect(dfsIterative(tree)).toEqual([
       "root",
@@ -66,11 +58,7 @@ describe("iterative preorder DFS for a general tree", () => {
       createNode("duplicate"),
     ]);
 
-    expect(dfsIterative(tree)).toEqual([
-      "root",
-      "duplicate",
-      "duplicate",
-    ]);
+    expect(dfsIterative(tree)).toEqual(["root", "duplicate", "duplicate"]);
   });
 
   it("does not mutate the input tree", () => {

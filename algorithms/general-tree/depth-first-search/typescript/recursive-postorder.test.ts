@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { createNode } from "@data-structures/trees/general-tree/typescript";
-import { dfsPostorder } from "./index";
+import { dfsPostorder } from "./recursive-postorder";
 
 describe("recursive postorder DFS for a general tree", () => {
   it("returns an empty result for an empty tree", () => {
@@ -32,22 +32,11 @@ describe("recursive postorder DFS for a general tree", () => {
 
   it("finishes each child subtree before visiting its parent", () => {
     const tree = createNode("A", [
-      createNode("B", [
-        createNode("D", [createNode("G")]),
-        createNode("E"),
-      ]),
+      createNode("B", [createNode("D", [createNode("G")]), createNode("E")]),
       createNode("C", [createNode("F")]),
     ]);
 
-    expect(dfsPostorder(tree)).toEqual([
-      "G",
-      "D",
-      "E",
-      "B",
-      "F",
-      "C",
-      "A",
-    ]);
+    expect(dfsPostorder(tree)).toEqual(["G", "D", "E", "B", "F", "C", "A"]);
   });
 
   it("visits sibling subtrees in their stored child order", () => {
@@ -71,11 +60,7 @@ describe("recursive postorder DFS for a general tree", () => {
       createNode("duplicate"),
     ]);
 
-    expect(dfsPostorder(tree)).toEqual([
-      "duplicate",
-      "duplicate",
-      "root",
-    ]);
+    expect(dfsPostorder(tree)).toEqual(["duplicate", "duplicate", "root"]);
   });
 
   it("does not mutate the input tree", () => {

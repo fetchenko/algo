@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { createNode } from "@data-structures/trees/general-tree/typescript";
-import { dfsPreorder } from "./index";
+import { dfsPreorder } from "./recursive-preorder";
 
 describe("recursive preorder DFS for a general tree", () => {
   it("returns an empty result for an empty tree", () => {
@@ -32,22 +32,11 @@ describe("recursive preorder DFS for a general tree", () => {
 
   it("finishes each child subtree before moving to the next sibling", () => {
     const tree = createNode("A", [
-      createNode("B", [
-        createNode("D", [createNode("G")]),
-        createNode("E"),
-      ]),
+      createNode("B", [createNode("D", [createNode("G")]), createNode("E")]),
       createNode("C", [createNode("F")]),
     ]);
 
-    expect(dfsPreorder(tree)).toEqual([
-      "A",
-      "B",
-      "D",
-      "G",
-      "E",
-      "C",
-      "F",
-    ]);
+    expect(dfsPreorder(tree)).toEqual(["A", "B", "D", "G", "E", "C", "F"]);
   });
 
   it("visits siblings in their stored child order", () => {
@@ -57,12 +46,7 @@ describe("recursive preorder DFS for a general tree", () => {
       createNode("second"),
     ]);
 
-    expect(dfsPreorder(tree)).toEqual([
-      "root",
-      "third",
-      "first",
-      "second",
-    ]);
+    expect(dfsPreorder(tree)).toEqual(["root", "third", "first", "second"]);
   });
 
   it("preserves distinct nodes that have duplicate values", () => {
@@ -71,11 +55,7 @@ describe("recursive preorder DFS for a general tree", () => {
       createNode("duplicate"),
     ]);
 
-    expect(dfsPreorder(tree)).toEqual([
-      "root",
-      "duplicate",
-      "duplicate",
-    ]);
+    expect(dfsPreorder(tree)).toEqual(["root", "duplicate", "duplicate"]);
   });
 
   it("does not mutate the input tree", () => {
