@@ -142,7 +142,7 @@ For example, moving `result.push(node.value)` below the loop changes the recursi
 An iterative implementation replaces recursive calls with an array used as a last-in, first-out (LIFO) stack. The top of the stack is the next node to process.
 
 ```typescript
-function depthFirstSearchIterative<T>(root: TreeNode<T> | null): T[] {
+function dfsPreorderIterative<T>(root: TreeNode<T> | null): T[] {
   if (root === null) {
     return [];
   }
