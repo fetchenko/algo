@@ -211,11 +211,11 @@ function dfsPostorderIterative<T>(root: TreeNode<T> | null): T[] {
 
 For the example tree, the processing stack produces this temporary order:
 
-`A, D, C, B, F, E`
+`A, D, G, C, B, F, E`
 
 This is not the traversal result. It is deliberately collected in reverse postorder: the last sibling subtree is processed first, and each parent is recorded before its descendants. Reversing that sequence gives:
 
-`E, F, B, C, D, A`
+`E, F, B, C, G, D, A`
 
 Now every child appears before its parent, and sibling subtrees return to their original first-to-last order. That is postorder.
 
