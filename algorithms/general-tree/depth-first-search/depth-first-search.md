@@ -266,24 +266,33 @@ The important distinction from BFS is that DFS finishes a branch before visiting
 
 Let n be the number of reachable nodes and h be the height of the tree, measured in edges.
 
-| Complexity | Bound | Reason |
-|---|---:|---|
-| Time | O(n) | Every node is visited once and every child link is inspected once. |
-| Recursive auxiliary space | O(h) | The call stack contains the active path from the root. |
-| Iterative auxiliary space | O(n) worst case | An explicit stack can hold many pending siblings in a wide tree. |
+All four implementations take O(n) time: each node is processed once, and each child link is inspected once.
 
-The traversal result itself requires O(n) space if all visited values are collected. This is separate from auxiliary traversal space.
+| Implementation | Auxiliary space | Reason |
+|---|---:|---|
+| Recursive preorder | O(h) | The runtime call stack holds the active path from the root to the current node. |
+| Recursive postorder | O(h) | The runtime call stack holds the active path while child subtrees are processed. |
+| Iterative preorder | O(n) worst case | The explicit stack holds nodes waiting to be processed; a wide node can contribute many pending siblings. |
+| Iterative postorder | O(n) | The processing stack and reversed-order stack together can retain a linear number of nodes. |
+
+These bounds exclude the input tree and the returned result array, which requires O(n) space when all node values are collected. For recursive traversals, h can be O(n) in a completely unbalanced tree. The iterative implementations avoid dependence on the language's call-stack limit, but they still require explicit auxiliary storage.
 
 ## Correctness Requirements
 
-A correct preorder DFS implementation must:
+A correct DFS traversal must:
 - Return an empty traversal when the root is absent.
-- Visit each node before visiting any of its descendants.
+- Visit every reachable node exactly once.
 - Explore each node's children in the defined child order.
 - Finish a child's entire subtree before moving to the next sibling.
-- Visit every reachable node exactly once.
 - Preserve the input tree and its child relationships.
 - Terminate for every finite, valid tree.
+
+The visit-timing requirement depends on the requested traversal order:
+
+- **Preorder:** visit each node before traversing any of its children. Therefore, a parent always appears before its descendants.
+- **Postorder:** visit each node only after all of its children have been traversed. Therefore, every child appears before its parent.
+
+For iterative preorder, pushing children onto a LIFO stack in reverse child order ensures they are processed from first to last. For the two-stack iterative postorder implementation, the first pass records nodes in reverse postorder; popping that temporary collection reverses the order so children precede their parent and sibling subtrees return to their original order.
 
 The tree contract guarantees there are no cycles and no node is shared by multiple parents. Arbitrary graph DFS requires visited-node tracking and is outside this tree-specific contract.
 
