@@ -342,7 +342,8 @@ All four implementations take O(n) time: each node is processed once, and each c
 | Recursive preorder | O(h) | The runtime call stack holds the active path from the root to the current node. |
 | Recursive postorder | O(h) | The runtime call stack holds the active path while child subtrees are processed. |
 | Iterative preorder | O(n) worst case | The explicit stack holds nodes waiting to be processed; a wide node can contribute many pending siblings. |
-| Iterative postorder | O(n) | The processing stack and reversed-order stack together can retain a linear number of nodes. |
+| Iterative postorder (two stacks) | O(n) | The processing stack and reversed-order stack together can retain a linear number of nodes. |
+| Iterative postorder (one stack) | O(h) | The explicit stack stores one frame for each node on the active root-to-current-node path. |
 
 These bounds exclude the input tree and the returned result array, which requires O(n) space when all node values are collected. For recursive traversals, h can be O(n) in a completely unbalanced tree. The iterative implementations avoid dependence on the language's call-stack limit, but they still require explicit auxiliary storage.
 
@@ -361,7 +362,7 @@ The visit-timing requirement depends on the requested traversal order:
 - **Preorder:** visit each node before traversing any of its children. Therefore, a parent always appears before its descendants.
 - **Postorder:** visit each node only after all of its children have been traversed. Therefore, every child appears before its parent.
 
-For iterative preorder, pushing children onto a LIFO stack in reverse child order ensures they are processed from first to last. For the two-stack iterative postorder implementation, the first pass records nodes in reverse postorder; popping that temporary collection reverses the order so children precede their parent and sibling subtrees return to their original order.
+For iterative preorder, pushing children onto a LIFO stack in reverse child order ensures they are processed from first to last. For two-stack iterative postorder, the first pass records nodes in reverse postorder; popping that temporary collection reverses the order so children precede their parent and sibling subtrees return to their original order. For one-stack iterative postorder, each frame records the next child index to process; the node is visited and its frame removed only after all of its children have been processed.
 
 The tree contract guarantees there are no cycles and no node is shared by multiple parents. Arbitrary graph DFS requires visited-node tracking and is outside this tree-specific contract.
 
