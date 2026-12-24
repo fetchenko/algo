@@ -6,10 +6,8 @@ export function dfsPostorder<T>(tree: TreeNode<T> | null) {
   const result: T[] = [];
 
   function dfs(node: TreeNode<T>) {
-    if (node.children && node.children.length > 0) {
-      for (const child of node.children) {
-        dfs(child);
-      }
+    for (const child of node.children) {
+      dfs(child);
     }
 
     result.push(node.value);
