@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { createNode } from "@data-structures/trees/general-tree/typescript";
 import { breadthFirstSearch } from "./index";
-/*
+
 describe("breadth-first search for a general tree", () => {
   it("returns an empty result for an empty tree", () => {
     expect(breadthFirstSearch(null)).toEqual([]);
@@ -91,4 +91,3 @@ describe("breadth-first search for a general tree", () => {
     expect(tree).toEqual(originalTree);
   });
 });
-*/
