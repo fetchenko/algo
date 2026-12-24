@@ -1,6 +1,6 @@
 import { TreeNode } from "@data-structures/trees/general-tree/typescript";
 
-export function dfsIterative<T>(tree: TreeNode<T> | null) {
+export function dfsPreorderIterative<T>(tree: TreeNode<T> | null) {
   if (tree === null) return [];
 
   const stack: TreeNode<T>[] = [tree];
