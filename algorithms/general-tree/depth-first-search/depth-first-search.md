@@ -170,9 +170,16 @@ The iterative loop performs the same preorder actions as the recursive version: 
 
 ### Iterative postorder: visit after all children
 
-Postorder has a different requirement: a node must be added to the result **after all of its child subtrees**. If we visit a node immediately when it is popped from a single stack, we get preorder, not postorder.
+Postorder has a different requirement from preorder: a node must be added to the result **after all of its child subtrees** have been traversed. Popping a node and immediately visiting it would produce preorder, so an iterative postorder implementation must retain enough state to know when a node's children are finished.
 
-A straightforward iterative solution uses two stacks:
+There are two useful approaches for a general tree:
+
+- **Two stacks:** collect nodes in reverse postorder, then reverse that order to produce postorder.
+- **One stack with child-index state:** keep a frame for each active node and record which child should be processed next. Visit a node when its frame has no unprocessed children.
+
+#### Two-stack approach
+
+The two-stack approach separates node processing from the final visit order:
 
 - The **processing stack** decides which node to handle next.
 - The **reversed-order stack** stores nodes temporarily. Popping this second stack produces the required postorder.
@@ -213,18 +220,80 @@ For the example tree, the processing stack produces this temporary order:
 
 `A, D, G, C, B, F, E`
 
-This is not the traversal result. It is deliberately collected in reverse postorder: the last sibling subtree is processed first, and each parent is recorded before its descendants. Reversing that sequence gives:
+This is not the traversal result. It is deliberately collected in reverse postorder: parents are recorded before their descendants, and sibling subtrees are processed from last to first. Popping the temporary stack reverses that sequence:
 
 `E, F, B, C, G, D, A`
 
 Now every child appears before its parent, and sibling subtrees return to their original first-to-last order. That is postorder.
 
-The important distinction is when a node is actually considered part of the final traversal:
+The first pass is bookkeeping; a node is not appended to the final result until the second pass. This approach takes O(n) time and O(n) auxiliary space because both stacks can collectively retain a linear number of nodes.
 
-- **Preorder:** append the node when it is popped from the processing stack.
-- **Postorder:** first collect nodes in reverse postorder, then reverse that collection. The initial pop is only a bookkeeping step; it does not represent the final visit order.
+#### One-stack approach: store the next child index
 
-This two-stack/reversal technique takes O(n) time and O(n) auxiliary space. A one-stack postorder implementation is also possible, but it needs additional state to know whether a node's children have already been processed. The two-stack approach is often easier to understand and verify.
+A general tree can have any number of children. Unlike a binary-tree-specific solution that only needs to track left and right children, a general-tree implementation must know which child comes next.
+
+A stack frame stores the current node and the index of its next child to process:
+
+```typescript
+type Frame<T> = {
+  node: TreeNode<T>;
+  nextChildIndex: number;
+};
+
+function dfsPostorderIterativeOneStack<T>(
+  root: TreeNode<T> | null,
+): T[] {
+  if (root === null) {
+    return [];
+  }
+
+  const result: T[] = [];
+  const stack: Frame<T>[] = [
+    { node: root, nextChildIndex: 0 },
+  ];
+
+  while (stack.length > 0) {
+    const frame = stack[stack.length - 1];
+
+    if (frame.nextChildIndex < frame.node.children.length) {
+      const child = frame.node.children[frame.nextChildIndex];
+      frame.nextChildIndex++;
+
+      stack.push({ node: child, nextChildIndex: 0 });
+    } else {
+      // All children have been processed, so visit the node.
+      result.push(frame.node.value);
+      stack.pop();
+    }
+  }
+
+  return result;
+}
+```
+
+The algorithm always examines the frame at the top of the stack:
+
+1. If the node has an unprocessed child, advance `nextChildIndex` and push a frame for that child.
+2. The child subtree is then processed before the algorithm returns to its parent frame.
+3. If the node has no remaining children, append its value to the result and pop its frame.
+
+The frame remains on the stack while a child subtree is being processed. Its `nextChildIndex` preserves the point at which traversal should resume. This is the same information the recursive call stack preserves when a recursive function pauses while visiting a child.
+
+A node is appended only after all its children have been processed, so the resulting order is postorder. Because the next child is selected by increasing index, sibling subtrees are traversed from first to last.
+
+This approach takes O(n) time and O(h) auxiliary space, where h is the tree height. The stack contains only the frames along the current root-to-node path. The returned result still requires O(n) space, which is separate from auxiliary space.
+
+#### Comparing the two approaches
+
+| Consideration | Two stacks | One stack with child index |
+|---|---|---|
+| Time | O(n) | O(n) |
+| Auxiliary space | O(n) | O(h) |
+| State tracking | Uses a second stack to reverse the order | Stores the next child index in each frame |
+| Main idea | Collect reverse postorder, then reverse it | Resume each parent after its child subtree finishes |
+| Trade-off | More memory, simpler control flow | Less auxiliary memory, more explicit state |
+
+The two-stack approach is straightforward and makes the reversal relationship visible. The one-stack approach uses less auxiliary memory on tall, narrow trees, but requires careful state management. Both are valid for general trees; the one-stack version is not simply the binary-tree algorithm copied over, because it must handle an arbitrary number of children.
 
 ### Choosing between the approaches
 
