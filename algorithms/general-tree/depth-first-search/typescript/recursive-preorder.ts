@@ -8,9 +8,7 @@ export function dfsPreorder<T>(tree: TreeNode<T> | null) {
   function dfs(node: TreeNode<T>) {
     result.push(node.value);
 
-    if (node.children && node.children.length > 0) {
-      for (const child of node.children) dfs(child);
-    }
+    for (const child of node.children) dfs(child);
   }
 
   dfs(tree);
