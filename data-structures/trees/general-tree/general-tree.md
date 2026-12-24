@@ -1,4 +1,4 @@
-# Tree
+# General Tree
 
 ## Overview
 
@@ -216,6 +216,11 @@ Specialized tree structures address particular limitations by adding rules. For 
 - **Trie:** organizes sequences, commonly strings, by shared prefixes.
 
 These structures should have their own documentation when their additional constraints change how they work, what operations they support, or their complexity guarantees.
+
+## Related Traversal Algorithms
+
+- [Breadth-First Search (BFS)](../../../algorithms/general-tree/breadth-first-search/breadth-first-search.md)
+- [Depth-First Search (DFS)](../../../algorithms/general-tree/depth-first-search/depth-first-search.md)
 
 ## References
 
