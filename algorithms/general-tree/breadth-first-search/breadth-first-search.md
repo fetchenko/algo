@@ -63,9 +63,9 @@ Let n be the number of reachable nodes and w be the maximum number of nodes at a
 | Complexity | Bound | Reason |
 |---|---:|---|
 | Time | O(n) | Every node is enqueued and removed once; each child link is inspected once. |
-| Auxiliary space | O(w) | The queue holds nodes waiting to be processed from the current and next levels. |
+| Auxiliary space | O(n) | The array-backed queue retains every enqueued node reference, including entries that have already been processed. |
 
-The auxiliary-space bound excludes the input tree and returned traversal result. Collecting all visited values requires O(n) result space. A general tree can be very wide, so the BFS queue can require O(n) space in the worst case.
+The auxiliary-space bound excludes the input tree and returned traversal result. Collecting all visited values requires O(n) result space. Although the number of nodes waiting to be processed at one time is bounded by O(w), this implementation uses an array with a monotonically increasing head index and does not remove or clear processed entries. Consequently, the queue array retains O(n) references over the traversal. The implementation's actual auxiliary-space complexity is therefore O(n), not O(w).
 
 ## Correctness Requirements
 
