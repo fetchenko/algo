@@ -55,9 +55,9 @@ Let n be the number of nodes and w be the maximum number of nodes at any one dep
 | Complexity | Bound | Reason |
 |---|---:|---|
 | Time | O(n) | Each node is enqueued and dequeued once; each of its two child references is checked once. |
-| Auxiliary space | O(w), O(n) worst case | The queue contains nodes discovered but not yet processed. Its maximum size is bounded by the maximum width. |
+| Auxiliary space | O(n) for this implementation; O(w) live pending nodes | The array-backed queue retains processed entries because it advances a head index without clearing or reusing slots. The number of nodes waiting to be processed at one time is bounded by the maximum width. |
 
-The auxiliary-space bound excludes the input tree and the O(n) returned result. An array-backed queue with a monotonically increasing head index may retain processed references in its backing array; if those references are not cleared, its allocated queue storage can grow to O(n), even though the number of simultaneously pending nodes is O(w). A queue implementation that releases or reuses consumed slots can achieve O(w) live queue storage.
+The auxiliary-space bound excludes the input tree and the O(n) returned result. The implementation below uses an array and a monotonically increasing head index, so processed references remain in the array and allocated queue storage grows to O(n). The number of simultaneously pending nodes is O(w). A queue that releases or reuses consumed slots can reduce live queue storage to O(w).
 
 ## Correctness Requirements
 
