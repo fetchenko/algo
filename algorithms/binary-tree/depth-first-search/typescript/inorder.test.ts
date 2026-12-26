@@ -9,7 +9,8 @@ describe("recursive binary-tree inorder DFS", () => {
   });
 
   it("visits left subtree, node, then right subtree", () => {
-    const tree = createNode("A",
+    const tree = createNode(
+      "A",
       createNode("B", createNode("D"), createNode("E")),
       createNode("C", null, createNode("F")),
     );
