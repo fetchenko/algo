@@ -9,7 +9,8 @@ describe("iterative binary-tree preorder DFS", () => {
   });
 
   it("visits node, left subtree, then right subtree", () => {
-    const tree = createNode("A",
+    const tree = createNode(
+      "A",
       createNode("B", createNode("D"), createNode("E")),
       createNode("C", null, createNode("F")),
     );
@@ -18,7 +19,8 @@ describe("iterative binary-tree preorder DFS", () => {
 
   it("handles a deep skewed tree without recursion", () => {
     let tree = createNode(10_000);
-    for (let value = 9_999; value >= 0; value--) tree = createNode(value, null, tree);
+    for (let value = 9_999; value >= 0; value--)
+      tree = createNode(value, null, tree);
 
     const result = dfsPreorderIterative(tree);
     expect(result).toHaveLength(10_001);
