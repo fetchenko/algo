@@ -9,15 +9,24 @@ describe("iterative binary-tree postorder DFS with two stacks", () => {
   });
 
   it("visits left subtree, right subtree, then node", () => {
-    const tree = createNode("A",
+    const tree = createNode(
+      "A",
       createNode("B", createNode("D"), createNode("E")),
       createNode("C", null, createNode("F")),
     );
-    expect(dfsPostorderIterativeTwoStacks(tree)).toEqual(["D", "E", "B", "F", "C", "A"]);
+    expect(dfsPostorderIterativeTwoStacks(tree)).toEqual([
+      "D",
+      "E",
+      "B",
+      "F",
+      "C",
+      "A",
+    ]);
   });
 
   it("agrees with recursive postorder for an asymmetric tree", () => {
-    const tree = createNode(1,
+    const tree = createNode(
+      1,
       createNode(2, null, createNode(4, createNode(6), null)),
       createNode(3, createNode(5), null),
     );

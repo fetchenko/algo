@@ -12,7 +12,8 @@ describe("breadth-first search for a binary tree", () => {
   });
 
   it("visits existing nodes level by level from left to right", () => {
-    const tree = createNode("A",
+    const tree = createNode(
+      "A",
       createNode("B", createNode("D"), createNode("E")),
       createNode("C", null, createNode("F")),
     );
@@ -27,10 +28,7 @@ describe("breadth-first search for a binary tree", () => {
   });
 
   it("handles a chain alternating between left and right links", () => {
-    const tree = createNode(1,
-      createNode(2, null, createNode(4)),
-      null,
-    );
+    const tree = createNode(1, createNode(2, null, createNode(4)), null);
     tree.left!.right!.left = createNode(5);
 
     expect(breadthFirstSearch(tree)).toEqual([1, 2, 4, 5]);
@@ -43,7 +41,11 @@ describe("breadth-first search for a binary tree", () => {
   });
 
   it("does not mutate the input tree", () => {
-    const tree = createNode("A", createNode("B", createNode("D")), createNode("C"));
+    const tree = createNode(
+      "A",
+      createNode("B", createNode("D")),
+      createNode("C"),
+    );
     const snapshot = structuredClone(tree);
 
     breadthFirstSearch(tree);
