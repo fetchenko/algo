@@ -4,13 +4,13 @@
 
 Depth-first search (DFS) explores a tree by following a branch as far as possible before returning to explore another branch. In a binary tree, each node has two distinct child positions: left and right.
 
-The DFS strategy is combined with a **visit order**, which specifies when the current node is processed relative to its subtrees:
+DFS is combined with a **traversal order**, which specifies when the current node is visited relative to its subtrees:
 
 - **Preorder (node-left-right):** visit the node, then its left subtree, then its right subtree.
 - **Inorder (left-node-right):** traverse the left subtree, visit the node, then traverse the right subtree.
-- **Postorder (left-right-node):** traverse both subtrees, then visit the node.
+- **Postorder (left-right-node):** traverse the left subtree, then the right subtree, then visit the node.
 
-The names describe the position of the node in the traversal sequence. Recursive and iterative implementations are strategies for managing pending work; they are not separate traversal orders.
+The notation describes the position of the current node relative to its child subtrees. It is not a description of whether the implementation is recursive or iterative. Recursive and iterative implementations can produce the same traversal order.
 
 ## When to Use
 
@@ -55,7 +55,7 @@ A missing child is simply skipped. For example, C has no left child, so its inor
 
 ## Recursive and Iterative Implementations
 
-Recursive DFS uses the runtime call stack to remember a parent while a child subtree is being processed. Iterative DFS stores equivalent pending work in an explicit stack. The visit position determines preorder, inorder, or postorder in either strategy.
+Recursive DFS uses the runtime call stack to remember a parent while a child subtree is being processed. Iterative DFS stores equivalent pending work in an explicit stack. The traversal order is determined by **when a node is visited** and, for iterative algorithms, by **which child is scheduled next**.
 
 ### Recursive traversal
 
@@ -81,21 +81,157 @@ postorder(node):
   visit(node)
 ```
 
+These definitions are useful as a correctness reference for the iterative versions.
+
 ### Iterative preorder: one stack
 
-A stack is last-in, first-out (LIFO). To process the left subtree before the right subtree, push the right child first and the left child second. The left child is then popped first.
+Preorder visits a node as soon as it is removed from the stack. The remaining work is to schedule its children in the required order.
+
+A stack is last-in, first-out (LIFO). Because the left subtree must be processed before the right subtree, push the **right child first**, then the **left child**. The left child is then on top and is popped next.
+
+```text
+preorderIterative(root):
+  if root is absent: return []
+
+  stack = [root]
+  result = []
+
+  while stack is not empty:
+    node = stack.pop()
+    visit(node)
+
+    if node.right exists: stack.push(node.right)
+    if node.left exists: stack.push(node.left)
+
+  return result
+```
+
+The stack contains nodes that have been discovered but not visited yet. Pushing right before left is not an arbitrary implementation detail: it compensates for the stack's LIFO behavior so the output still follows Node → Left → Right.
 
 ### Iterative inorder: one stack
 
-Inorder must delay visiting a node until its entire left subtree has been processed. The stack stores the path of ancestors to return to. Repeatedly push left descendants, then pop and visit a node, and continue with its right subtree.
+Inorder cannot visit a node immediately when it is first reached. It must first finish the node's left subtree.
+
+The stack stores the path of ancestors whose left side is being explored:
+
+1. Starting from the current node, push it and continue to its left child until there is no left child.
+2. Pop the top node and visit it. Its left subtree is now complete.
+3. Continue from that node's right child.
+4. Repeat until there is no current node and the stack is empty.
+
+The stack represents the return path that recursive calls would otherwise preserve. After a node is popped and visited, its right subtree becomes the next subtree to explore.
 
 ### Iterative postorder: two stacks
 
-The first stack processes nodes and pushes them onto a second stack. Push the left child before the right child onto the first stack; because it is LIFO, the right subtree is processed first. The second stack reverses that order, yielding left-right-node postorder when popped.
+Postorder requires **Left → Right → Node**: both child subtrees must be completed before the parent is visited. A simple pop-and-visit loop cannot do this directly, because the parent is encountered before its descendants.
 
-### Iterative postorder: one stack
+The two-stack method separates discovery from final visitation:
 
-A single stack can retain the current path. Track the last visited node to distinguish whether the right subtree still needs processing. Visit a node only when it has no unprocessed right subtree. This requires more careful state management than the two-stack method but uses O(h) auxiliary space.
+- The **processing stack** determines which node is handled next.
+- The **reversed-order stack** stores each removed node's value.
+- Popping the reversed-order stack produces the final postorder sequence.
+
+For each node removed from the processing stack, push its value onto the reversed-order stack. Then push its left child followed by its right child onto the processing stack. Since the processing stack is LIFO, the right child is processed first.
+
+```text
+postorderTwoStacks(root):
+  if root is absent: return []
+
+  processing = [root]
+  reversed = []
+
+  while processing is not empty:
+    node = processing.pop()
+    reversed.push(node.value)
+
+    if node.left exists: processing.push(node.left)
+    if node.right exists: processing.push(node.right)
+
+  result = []
+  while reversed is not empty:
+    result.push(reversed.pop())
+
+  return result
+```
+
+For the example tree, the processing stack removes nodes in this order:
+
+`A, C, F, B, E, D`
+
+The temporary stack receives that same sequence. Popping it reverses the sequence and produces:
+
+`D, E, B, F, C, A`
+
+This is left-right-node postorder. The first pass is not the final traversal: it deliberately visits right subtrees before left subtrees and records parents before descendants. The second stack reverses both relationships, putting descendants before parents and restoring left-before-right order.
+
+The approach is straightforward because the second stack performs the reversal explicitly. Its trade-off is O(n) auxiliary space.
+
+### Iterative postorder: one stack with child-state tracking
+
+A one-stack implementation needs to remember **which child of the current node should be processed next**. Unlike preorder, it cannot simply pop a node and immediately visit it. Unlike inorder, it must wait for both child subtrees.
+
+The implementation uses a stack of frames. Each frame contains:
+
+- `node`: the node currently being processed.
+- `nextChildIndex`: which child position should be considered next.
+
+For a binary tree, the child positions are handled in a fixed sequence:
+
+- `0`: left child has not yet been scheduled.
+- `1`: left position has been handled; right child has not yet been scheduled.
+- `2`: both child positions have been handled; the node can now be visited.
+
+The frame remains on the stack while a child subtree is processed. When that child finishes, its frame is popped and execution resumes at the parent frame, whose index was already advanced. This is the explicit equivalent of a recursive call returning to its parent.
+
+```text
+postorderOneStack(root):
+  if root is absent: return []
+
+  stack = [{ node: root, nextChildIndex: 0 }]
+  result = []
+
+  while stack is not empty:
+    frame = stack.top()
+
+    if frame.nextChildIndex is 0:
+      frame.nextChildIndex = 1
+      if frame.node.left exists:
+        stack.push({ node: frame.node.left, nextChildIndex: 0 })
+
+    else if frame.nextChildIndex is 1:
+      frame.nextChildIndex = 2
+      if frame.node.right exists:
+        stack.push({ node: frame.node.right, nextChildIndex: 0 })
+
+    else:
+      visit(frame.node)
+      stack.pop()
+
+  return result
+```
+
+The order of operations is important:
+
+1. Advance the parent's child index **before** pushing the child frame.
+2. Process the child's entire subtree because its frame is now on top.
+3. Return to the parent with its index already pointing to the next child position.
+4. Visit and pop the parent only after both child positions have been handled.
+
+For a leaf, both child positions are absent, so the frame advances through both states and is then visited. For a node with only a right child, the left position is still marked as handled before the right child is pushed; the missing left child does not change the meaning of the right position.
+
+This is the same control-flow information that recursive calls keep implicitly. The stack stores the active path, while each frame stores where execution must resume after a child returns. It uses O(h) auxiliary space, where h is the tree height.
+
+### Comparing iterative postorder approaches
+
+| Consideration | Two stacks | One stack with child state |
+|---|---|---|
+| Main idea | Collect a reversed traversal, then reverse it | Keep each parent frame until both child positions are complete |
+| State tracking | The second stack represents the reversal | Each frame stores the next child position |
+| Auxiliary space | O(n) | O(h) |
+| Control flow | Simpler, two distinct passes | More detailed state transitions |
+| Main trade-off | Uses more memory | Uses less memory but is easier to implement incorrectly |
+
+Both approaches produce the same left-right-node order. The two-stack approach is useful when simplicity and an obvious reversal are priorities. The one-stack approach is useful when reducing auxiliary memory matters, especially for a sparse or skewed tree where h can be much smaller than n.
 
 ## Complexity Analysis
 
@@ -106,10 +242,10 @@ All traversals take O(n) time: every node is visited once and each child referen
 | Implementation | Auxiliary space | Reason |
 |---|---:|---|
 | Recursive preorder, inorder, postorder | O(h) | The call stack contains the active root-to-current path. |
-| Iterative preorder | O(h) worst-case for a binary tree | Pending right subtrees and the active path are bounded by O(h). |
+| Iterative preorder | O(h) worst-case for a binary tree | The pending right subtrees and current path are bounded by the tree height. |
 | Iterative inorder | O(h) | The stack contains ancestors along the current left descent. |
-| Iterative postorder (two stacks) | O(n) | The processing and reverse-order stacks can collectively retain O(n) nodes. |
-| Iterative postorder (one stack) | O(h) | The stack retains the active path and its traversal state. |
+| Iterative postorder (two stacks) | O(n) | The processing and reversed-order stacks can collectively retain a linear number of nodes or values. |
+| Iterative postorder (one stack) | O(h) | The stack contains frames along the active root-to-current path. |
 
 For a balanced tree, h is O(log n); for a skewed tree, h is O(n). These auxiliary-space bounds exclude the input tree and the O(n) result array. Recursive implementations can exceed the JavaScript runtime's call-stack limit on sufficiently deep trees; iterative versions avoid dependence on recursive call depth.
 
@@ -128,6 +264,8 @@ The visit-timing contract is specific to the requested order:
 - **Inorder:** every node in the left subtree appears before the node, and every node in the right subtree appears after it.
 - **Postorder:** every node in both subtrees appears before the node.
 
+For iterative preorder, the right child is pushed before the left child so that the left child is popped first. For one-stack iterative postorder, each frame advances through the left and right child positions and is visited only after both have been handled. For two-stack iterative postorder, the first pass records a root-right-left sequence and the second stack reverses it to left-right-root.
+
 The tree contract guarantees no cycles and no shared child nodes. Graph DFS requires visited-node tracking and is outside this contract.
 
 ## Test Requirements
@@ -143,7 +281,7 @@ Tests should verify:
 - Duplicate values do not cause distinct nodes to be skipped.
 - Input links remain unchanged.
 - Deep trees for iterative implementations, and documented recursion limits for recursive implementations.
-- Two-stack and one-stack iterative postorder agree with the recursive postorder result.
+- Both iterative postorder implementations agree with the recursive postorder result.
 
 ## Implementations
 
