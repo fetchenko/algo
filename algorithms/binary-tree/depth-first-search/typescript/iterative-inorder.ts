@@ -3,21 +3,24 @@ import { BinaryTreeNode } from "@data-structures/trees/binary-tree/typescript";
 export function dfsInorderIterative<T>(tree: BinaryTreeNode<T> | null) {
   if (tree === null) return [];
 
-  const stack = [tree];
+  const stack = [];
 
   const result = [];
 
-  while (stack.length > 0) {
-    const node = stack.pop()!;
+  let current: BinaryTreeNode<T> | null = tree;
 
-    while (node.left !== null) {
-      stack.push(node.left);
+  while (current !== null || stack.length > 0) {
+    while (current !== null) {
+      stack.push(current);
+      current = current.left;
     }
 
-    result.push(node.value);
+    current = stack.pop()!;
 
-    if (node.right) stack.push(node.right);
+    result.push(current.value);
+
+    current = current.right;
   }
 
-  return result.reverse();
+  return result;
 }
