@@ -270,18 +270,25 @@ The tree contract guarantees no cycles and no shared child nodes. Graph DFS requ
 
 ## Test Requirements
 
-Tests should verify:
-- Empty input and a single-node tree.
-- Left-only and right-only nodes.
-- A node with both children.
-- Left-skewed and right-skewed trees.
-- A sparse tree with missing children at different positions.
-- Expected preorder, inorder, and postorder sequences.
-- Correct left-before-right ordering.
-- Duplicate values do not cause distinct nodes to be skipped.
-- Input links remain unchanged.
-- Deep trees for iterative implementations, and documented recursion limits for recursive implementations.
-- Both iterative postorder implementations agree with the recursive postorder result.
+The tests should verify both the traversal contract and the implementation-specific state handling.
+
+| Test case | Preorder (iterative) | Inorder (iterative) | Postorder (one stack) | Postorder (two stacks) |
+|---|---:|---:|---:|---:|
+| Empty tree and single node | ✓ | ✓ | ✓ | ✓ |
+| Asymmetric tree with missing child positions | ✓ | ✓ | ✓ | ✓ |
+| Node with only a left child | — | — | ✓ | ✓ |
+| Node with only a right child | — | — | ✓ | ✓ |
+| Deep skewed tree | ✓ | ✓ | ✓ | ✓ |
+| Input tree remains unchanged | ✓ | ✓ | ✓ | ✓ |
+
+The recursive traversal tests provide the reference behavior for the traversal orders. The iterative postorder implementations should also be checked against the same expected postorder sequence.
+
+The one-stack postorder tests are especially important for the child-state transitions:
+- A left-only node must move from the left-child state to the right-child state and then visit the parent.
+- A right-only node must skip the absent left child, process the right subtree, and only then visit the parent.
+- A deep tree verifies that the explicit frame stack avoids recursive call-stack dependence.
+
+Input-immutability tests compare the tree structure before and after traversal. Traversal should read child links, not rewrite or detach them.
 
 ## Implementations
 
