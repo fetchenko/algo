@@ -27,4 +27,17 @@ describe("iterative binary-tree preorder DFS", () => {
     expect(result[0]).toBe(0);
     expect(result.at(-1)).toBe(10_000);
   });
+
+  it("does not mutate the input tree", () => {
+    const tree = createNode(
+      "A",
+      createNode("B", createNode("D")),
+      createNode("C", null, createNode("E")),
+    );
+    const snapshot = structuredClone(tree);
+
+    dfsPreorderIterative(tree);
+
+    expect(tree).toEqual(snapshot);
+  });
 });
