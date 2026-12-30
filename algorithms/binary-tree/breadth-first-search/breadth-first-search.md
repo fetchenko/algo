@@ -74,16 +74,20 @@ The tree contract guarantees there are no cycles and no node is shared by multip
 
 ## Test Requirements
 
-Tests should verify:
-- Empty input and a single-node tree.
-- Left-only and right-only children; a missing left child must not shift the right child.
-- A chain alternating between left and right links.
-- A complete or near-complete multi-level tree.
-- A sparse tree with gaps at different levels.
-- Left-to-right order within each level.
-- Duplicate values in distinct nodes.
-- Input structure is not mutated.
-- A deep tree can be traversed without recursive call-stack dependence.
+The BFS tests should verify the following cases:
+
+| Test case | Expected behavior |
+|---|---|
+| Empty tree | Returns an empty array. |
+| Single-node tree | Returns only the root value. |
+| Multi-level tree | Visits each level from left to right. |
+| Missing left child with an existing right child | Visits the right child in its actual position; it is not shifted or lost. |
+| Alternating left/right chain | Follows the existing child links across levels. |
+| Duplicate values in distinct nodes | Includes both nodes; values are not used as node identity. |
+| Input immutability | Leaves the original child links unchanged. |
+| Deep tree | Traverses without recursive call-stack dependence. |
+
+The deep-tree case checks that traversal is iterative. The immutability case checks that queue processing does not alter the input structure.
 
 ## Implementations
 
